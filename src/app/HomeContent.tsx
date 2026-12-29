@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { LanguageToggle } from '@/components/language-toggle'
 import { EQPreview } from '@/components/eq-preview'
+import { BrandMark } from '@/components/brand-mark'
 import { useLanguage } from '@/lib/language-context'
 import { experienceCopy } from '@/lib/experience-copy'
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
@@ -62,7 +63,7 @@ export default function HomeContent() {
       <WebAppJsonLd />
       <header className="app-header">
         <div className="app-header-inner">
-          <Link href="/" className="brand"><AudioLines aria-hidden="true" className="h-6 w-6 text-primary" /><span>EQ FreeSet</span></Link>
+          <Link href="/" className="brand"><BrandMark className="h-7 w-7 rounded-[22%] dark:ring-1 dark:ring-white/15" /><span>EQ FreeSet</span></Link>
           <nav className="hidden md:flex gap-7 text-sm text-muted-foreground" aria-label={t.nav.info}>
             <a href="#how-it-works" className="hover:text-foreground">{c.how}</a>
             <Link href="/guide" className="hover:text-foreground">{h.guidesTitle}</Link>
