@@ -15,7 +15,7 @@
 - **기본 다크 모드**: 시각적 피로를 줄이기 위한 정제된 미니멀리즘 다크 테마를 기본으로 사용합니다.
 
 ### 2. AutoEq 기반 기기 표준 DB
-- 약 100종의 대중적인 블루투스 이어폰 및 헤드폰(Apple, Samsung, Sony, Bose, Sennheiser, JBL, Beats 등)의 기본 보정 데이터를 내장하고 있습니다.
+- 183종(쓸 수 있는 측정값이 없어 0 dB로 시작하는 52종 포함)의 대중적인 블루투스 이어폰 및 헤드폰(Apple, Samsung, Sony, Bose, Sennheiser, JBL, Beats 등)의 기본 보정 데이터를 내장하고 있습니다.
 - 모델명 alias 설계를 적용하여 간편한 검색을 지원합니다.
 - 미지원 기기 요청 시 개발자에게 피드백을 보낼 수 있는 접수 흐름을 제공합니다.
 
@@ -69,7 +69,7 @@
 - `src/lib/audio-store.ts`: Zustand 상태, 스테레오 구간 분석, 취향 탐색·재청취·선택 취소, 결과 저장
 - `src/lib/preference-search.ts`: 가정한 응답 우도를 사용하는 격자 탐색과 후보 생성
 - `src/lib/comparison-audio.ts`: A/B 사전 렌더링, RMS/샘플 피크 감쇄, 재청취 캐시
-- `src/lib/device-db.ts`: AutoEq 데이터를 기반으로 하는 약 100종의 헤드폰 기본 보정 프리셋 및 별칭(alias) 검색 함수
+- `src/lib/device-db.ts`: AutoEq 데이터를 기반으로 하는 183종의 헤드폰 기본 보정 프리셋(출처: `DEVICE_SOURCES.md`) 및 별칭(alias) 검색 함수
 - `src/components/bottom-nav.tsx`: 메인 화면 하단 탭 내비게이션 바 (테스트 및 결과 화면에서는 인터랙션 집중을 위해 숨김 처리)
 - `src/app/globals.css`: Tailwind CSS v3 디렉티브 및 HSL 기반의 Refined Minimalism 디자인 시스템 토큰 정의
 - `src/locales/`: 4개 국어(ko, en, ja, zh) 번역 데이터 보관소

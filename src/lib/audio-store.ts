@@ -15,6 +15,8 @@ export interface DeviceProfile {
   name: string
   alias: string[]
   baseEQ: EQBand[]
+  /** 쓸 수 있는 측정이 없어(없거나 이용 허락 전) baseEQ를 0 dB로 둔 기기 */
+  unmeasured?: boolean
   version: string
 }
 

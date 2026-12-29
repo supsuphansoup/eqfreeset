@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { useTestStore, useAudioStore, MAX_TEST_ROUNDS } from '@/lib/audio-store'
-import { getAllDevices, findDeviceByName, findDeviceById } from '@/lib/device-db'
+import { searchDevices, findDeviceByName, findDeviceById } from '@/lib/device-db'
 import { useLanguage } from '@/lib/language-context'
 import Link from '@/components/locale-link'
 import { experienceCopy } from '@/lib/experience-copy'
@@ -27,10 +27,7 @@ export default function TestContent() {
   const { t, lang, localePath } = useLanguage()
   const c = experienceCopy[lang]
   const [searchTerm, setSearchTerm] = useState('')
-  const filteredDevices = useMemo(() => {
-    const query = searchTerm.trim().toLowerCase()
-    return query ? getAllDevices().filter(device => [device.name, device.brand, ...device.alias].some(value => value.toLowerCase().includes(query))) : getAllDevices()
-  }, [searchTerm])
+  const filteredDevices = useMemo(() => searchDevices(searchTerm), [searchTerm])
   const [uploadedFile, setUploadedFile] = useState<File | null>(null)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
   const [isAnalyzing, setIsAnalyzing] = useState(false)
@@ -247,7 +244,7 @@ export default function TestContent() {
         return <li key={label} aria-current={i === stepIndex ? 'step' : undefined}><span className="test-step-marker">{i < stepIndex ? <CheckCircle className="h-3.5 w-3.5 pop-in" aria-hidden="true" /> : i + 1}</span><span>{currentStep === 'review' && i === 3 ? c.reviewStage : label}</span></li>
       })}
     </ol>
-    {selectedDevice && currentStep !== 'device' && <p className="test-content !py-3 text-xs text-muted-foreground">{c.selected}<span className="text-foreground font-medium ml-2">{selectedDevice.name}</span></p>}
+    {selectedDevice && currentStep !== 'device' && <p className="test-content !py-3 text-xs text-muted-foreground">{c.selected}<span className="text-foreground font-medium ml-2">{selectedDevice.name}</span>{selectedDevice.unmeasured && ` · ${c.unmeasured}`}</p>}
     </>
   )
 
@@ -275,7 +272,7 @@ export default function TestContent() {
         {filteredDevices.length === 0 ? (
           <p className="text-center text-sm text-muted-foreground py-10">{t.device.noResult}</p>
         ) : (
-          <Accordion key={searchTerm ? 'search' : 'browse'} type="multiple" defaultValue={searchTerm ? groupedDevices.map(([brand]) => brand) : []} className="w-full space-y-2">
+          <Accordion key={searchTerm || 'browse'} type="multiple" defaultValue={searchTerm ? groupedDevices.map(([brand]) => brand) : []} className="w-full space-y-2">
             {groupedDevices.map(([brand, devices]) => (
               <AccordionItem
                 key={brand} value={brand}
@@ -296,7 +293,7 @@ export default function TestContent() {
                         className="w-full text-left px-3 py-2.5 rounded-lg hover:bg-muted/60 transition-colors group"
                       >
                         <p className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">{device.name}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">{device.brand}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{device.brand}{device.unmeasured && ` · ${c.unmeasured}`}</p>
                       </button>
                     ))}
                   </div>

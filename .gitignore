@@ -36,3 +36,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 이용 허락 전 측정값 등 공개하지 않는 로컬 자료
+/local/
