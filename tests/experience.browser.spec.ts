@@ -451,3 +451,20 @@ test('a device without a measurement says so and still allows a preference test'
   await page.locator('.choice-card').nth(1).click()
   await expect(page.getByRole('button', { name: 'A가 더 좋음', exact: true })).toBeEnabled()
 })
+
+test('a search typed before the page scripts load is kept and applied', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  let release = () => {}
+  const gate = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/_next/static/**/*.js', async route => { await gate; await route.continue() })
+  await page.goto('/test/', { waitUntil: 'commit' })
+  const search = page.getByRole('textbox', { name: '기기명 검색...' })
+  await search.fill('에어팟 프로 3')
+  await expect(page.getByText('183개 기기 지원')).toBeVisible() // 아직 스크립트가 없어 검색되지 않은 상태
+  release()
+  await expect(page.getByText('1개 기기 지원', { exact: true })).toBeVisible()
+  await expect(search).toHaveValue('에어팟 프로 3')
+  await expect(page.getByRole('button', { name: /^AirPods Pro 3 Apple/ })).toBeVisible()
+  expect(errors).toEqual([])
+})

@@ -27,6 +27,10 @@ export default function TestContent() {
   const { t, lang, localePath } = useLanguage()
   const c = experienceCopy[lang]
   const [searchTerm, setSearchTerm] = useState('')
+  // 스크립트가 준비되기 전에 입력한 검색어를 이어받는다
+  const searchInputRef = useCallback((input: HTMLInputElement | null) => {
+    if (input?.value) setSearchTerm(input.value)
+  }, [])
   const filteredDevices = useMemo(() => searchDevices(searchTerm), [searchTerm])
   const [uploadedFile, setUploadedFile] = useState<File | null>(null)
   const [isHelpOpen, setIsHelpOpen] = useState(false)
@@ -261,6 +265,7 @@ export default function TestContent() {
         <div className="mb-4 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
           <Input
+            ref={searchInputRef}
             aria-label={t.device.searchPlaceholder}
             placeholder={t.device.searchPlaceholder}
             value={searchTerm}
