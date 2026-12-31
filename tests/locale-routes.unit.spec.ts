@@ -36,15 +36,15 @@ test('result page device names map back to featured device pages', () => {
 
 test('article structured data uses the URL language for links', () => {
   const [article, breadcrumb] = buildArticleJsonLd({ pathname: '/ja/guide/eq-apps', lang: 'ja', title: 'T' })
-  expect(article.url).toBe('https://eqfreeset.pages.dev/ja/guide/eq-apps/')
+  expect(article.url).toBe('https://eqfreeset.com/ja/guide/eq-apps/')
   expect(article.inLanguage).toBe('ja-JP')
   expect(article.description).toBeTruthy()
   expect((breadcrumb.itemListElement ?? []).map((i) => i.item)).toEqual([
-    'https://eqfreeset.pages.dev/ja/',
-    'https://eqfreeset.pages.dev/ja/guide/',
-    'https://eqfreeset.pages.dev/ja/guide/eq-apps/',
+    'https://eqfreeset.com/ja/',
+    'https://eqfreeset.com/ja/guide/',
+    'https://eqfreeset.com/ja/guide/eq-apps/',
   ])
   const [device] = buildArticleJsonLd({ pathname: '/eq/qcy-t13/', lang: 'ko', title: 'QCY', description: 'd' })
-  expect(device.url).toBe('https://eqfreeset.pages.dev/eq/qcy-t13/')
+  expect(device.url).toBe('https://eqfreeset.com/eq/qcy-t13/')
   expect(device.description).toBe('d')
 })
