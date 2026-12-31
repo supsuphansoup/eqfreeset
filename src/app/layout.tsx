@@ -97,7 +97,9 @@ export default function RootLayout({
   return (
     <html lang="ko" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
       <head>
+        {/* 서치콘솔 소유 확인: 위는 옛 주소(pages.dev), 아래는 eqfreeset.com. 옛 주소가 여기로 이동하므로 둘 다 둔다 */}
         <meta name="google-site-verification" content="MfYtcpFq9wJKFj4ZS7fVd9BUDLQXRXIRnU5xV7nF3vE" />
+        <meta name="google-site-verification" content="kCkav38eevviI8ZpklApSmvXtlRKQHCKqFsnPy_JdL0" />
         <meta name="google-adsense-account" content="ca-pub-3853805636561789" />
         {/* 테마 및 언어 초기화 스크립트 (깜빡임 방지) */}
         <script

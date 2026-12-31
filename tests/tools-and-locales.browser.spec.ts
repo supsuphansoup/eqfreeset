@@ -45,4 +45,7 @@ test('Korean pages keep Korean HTML and point to the language versions', async (
   expect(sitemap).toContain('<loc>https://eqfreeset.com/zh/eq/</loc>')
   expect(sitemap).toContain('hreflang="x-default"')
   expect(sitemap).not.toContain('/en/privacy/')
+  // Search Console ownership: the old address redirects here, so both tokens must stay on the home page.
+  const home = await (await page.request.get('/')).text()
+  for (const token of ['MfYtcpFq9wJKFj4ZS7fVd9BUDLQXRXIRnU5xV7nF3vE', 'kCkav38eevviI8ZpklApSmvXtlRKQHCKqFsnPy_JdL0']) expect(home).toContain(token)
 })
