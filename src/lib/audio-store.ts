@@ -1,7 +1,8 @@
 import { create } from 'zustand'
-import { combineEQ, getPreampDb, getAxisGainRange } from './eq-processing'
+import { EQ_FREQUENCIES, clampGain, getPreampDb } from './eq-processing'
+import { getAllDevices } from './device-db'
+import { bandGains, createCurveSearch, estimateCurve, mainDifference, nextPair, seededRandom, updateCurveSearch, type CurveSearch } from './curve-search'
 import { prepareComparison } from './comparison-audio'
-import { createPreferenceSearch, preferenceCandidates, summarizePreference, updatePreference, type PreferenceSearch } from './preference-search'
 
 export interface EQBand {
   frequency: number
@@ -22,11 +23,13 @@ export interface DeviceProfile {
 
 export interface TestResponse {
   round: number
-  axis: 'bass' | 'warmth' | 'vocal' | 'brightness'
+  axis: 'bass' | 'warmth' | 'vocal' | 'brightness'   // 두 소리가 가장 많이 다른 음역
   choice: 'A' | 'B' | 'similar' | 'unsure'
   responseTime: number
-  aGain?: number
+  aGain?: number            // 과거 기록 호환용 (한 음역씩 비교하던 방식)
   bGain?: number
+  aCurve?: number[]         // 들려준 10밴드 값
+  bCurve?: number[]
   segmentStart?: number
   segmentDuration?: number
 }
@@ -73,9 +76,7 @@ interface AudioState {
   currentBuffer: AudioBuffer | null
   currentEQ: EQBand[]
   playSegment: (startSec: number, durationSec: number) => Promise<void>
-  playWithAxisGain: (axis: TestAxis, gainDb: number, start: number, duration: number) => Promise<void>
   playComparison: (option: 'A' | 'B', start: number, duration: number) => Promise<void>
-  applyAxisGain: (axis: TestAxis, gainDb: number) => void
   initAudioContext: () => Promise<void>
   loadAudio: (url: string) => Promise<boolean>
   loadAudioFile: (file: File) => Promise<boolean>
@@ -87,33 +88,36 @@ interface AudioState {
   cleanup: () => void
 }
 
-export interface AxisTestState {
-  gain: number        // 현재 추정 선호 gain (dB)
-  bayesMean: number   // 기존 필드명 유지: 격자 분포의 중앙값을 반올림한 설정
-  bayesStd: number    // 가정한 응답 모형의 분포 폭; 청취 정확도가 아님
-  search: PreferenceSearch
+export const DEFAULT_TEST_ROUNDS = 12
+export const MAX_TEST_ROUNDS = 28
+/** 목록에 없는 기기를 사용자가 직접 시작할 때 쓰는 id */
+export const CUSTOM_DEVICE_ID = 'custom'
+
+export function createCustomDevice(name: string): DeviceProfile {
+  return {
+    id: CUSTOM_DEVICE_ID, brand: '', name: name.trim().slice(0, 60), alias: [], unmeasured: true, version: '1.0.0',
+    baseEQ: EQ_FREQUENCIES.map((frequency, i) => ({ frequency, gain: 0, type: i === 0 ? 'lowshelf' : i === EQ_FREQUENCIES.length - 1 ? 'highshelf' : 'peaking' })),
+  }
 }
 
-const AXES: TestAxis[] = ['bass', 'warmth', 'vocal', 'brightness']
-export const BAYESIAN_TOTAL_ROUNDS = 16
-export const MAX_TEST_ROUNDS = 32
+const measuredCurves = () => getAllDevices().filter(device => !device.unmeasured).map(device => bandGains(device.baseEQ))
 
-function makeAxisState(min = -10, max = 10): AxisTestState {
-  return { gain: 0, bayesMean: 0, bayesStd: 5, search: createPreferenceSearch(min, max) }
+type SearchState = Pick<TestState, 'search' | 'pair' | 'currentAxis'>
+
+// 시드와 답한 횟수로 난수를 정해, 같은 답이면 항상 같은 두 소리가 나온다
+function withPair(search: CurveSearch, seed: number, round: number): SearchState {
+  const pair = nextPair(search, seededRandom(seed + round))
+  return { search, pair, currentAxis: mainDifference(pair.A, pair.B) }
 }
 
-function makeAxisStates(device: DeviceProfile | null = null) {
-  return Object.fromEntries(AXES.map(axis => {
-    const { min, max } = getAxisGainRange(device?.baseEQ ?? [], axis)
-    return [axis, makeAxisState(min, max)]
-  })) as Record<TestAxis, AxisTestState>
+function newSearch(device: DeviceProfile, seed: number) {
+  return createCurveSearch(device.unmeasured ? null : bandGains(device.baseEQ), measuredCurves(), seededRandom(seed))
 }
 
-function answerAxis(state: AxisTestState, aGain: number, bGain: number, choice: TestResponse['choice']): AxisTestState {
-  const search = updatePreference(state.search, aGain, bGain, choice)
-  if (search === state.search) return state
-  const { gain, spread } = summarizePreference(search)
-  return { search, gain, bayesMean: gain, bayesStd: spread }
+function startSearch(device: DeviceProfile | null): SearchState & { searchSeed: number } {
+  const searchSeed = Math.floor(Math.random() * 2 ** 32)
+  if (!device) return { searchSeed, search: null, pair: null, currentAxis: 'bass' }
+  return { searchSeed, ...withPair(newSearch(device, searchSeed), searchSeed, 1) }
 }
 
 interface TestState {
@@ -123,7 +127,10 @@ interface TestState {
   selectedSegment: { start: number; duration: number } | null  // manual 모드용
   segments: AnalyzedSegment[]    // 자동 분석된 top-3 구간
   manualMode: boolean            // true이면 selectedSegment 사용, false이면 segments 자동 순환
-  axisStates: Record<TestAxis, AxisTestState>
+  search: CurveSearch | null
+  searchSeed: number
+  /** 이번 회차에 비교할 두 곡선 (10밴드 dB) */
+  pair: { A: number[]; B: number[] } | null
   currentRound: number
   responses: TestResponse[]
   testResult: TestResult | null
@@ -132,11 +139,9 @@ interface TestState {
   currentAxis: TestAxis
   roundStartTime: number   // 현재 라운드 시작 시각 (Date.now())
   lastPlayedSegmentStart: number | null // 직전 라운드에 재생된 구간 시작 초 (연속 동일 구간 방지용)
-  comparisonFlipped: boolean
   roundBudget: number
   reviewFlipped: boolean
   comparisonOverride: TestResponse | null
-  getCurrentABGains: () => { aGain: number; bGain: number }
   // 현재 라운드에 사용할 세그먼트 (자동 순환 or 수동)
   getCurrentSegment: () => { start: number; duration: number } | null
   setCurrentStep: (step: TestState['currentStep']) => void
@@ -159,6 +164,42 @@ interface TestState {
 
 let audioLoadController: AbortController | null = null
 let comparisonRequest: object | null = null
+
+// 재생 중인 A/B. 두 소리를 같은 시각에 함께 재생하고 한쪽만 들리게 해, 누르면 같은 위치에서 바로 바뀐다
+interface ComparisonPlayback {
+  key: unknown[]
+  context: AudioContext
+  sources: Record<'A' | 'B', AudioBufferSourceNode>
+  gains: Record<'A' | 'B', GainNode>
+}
+let playback: ComparisonPlayback | null = null
+const SWITCH_FADE_SEC = 0.02 // 줄이고 키우는 시간을 합쳐 40 ms
+const MAX_LOOP_SEC = 90     // 자리를 비워도 계속 울리지 않게 멈춘다
+
+function stopPlayback() {
+  if (!playback) return
+  const { sources, gains } = playback
+  playback = null
+  for (const side of ['A', 'B'] as const) {
+    sources[side].onended = null
+    try { sources[side].stop() } catch {}
+    sources[side].disconnect()
+    gains[side].disconnect()
+  }
+}
+
+function switchPlayback(option: 'A' | 'B') {
+  if (!playback) return
+  const now = playback.context.currentTime
+  for (const side of ['A', 'B'] as const) {
+    const gain = playback.gains[side].gain
+    const heard = side === option
+    gain.cancelScheduledValues(now)
+    gain.setValueAtTime(gain.value, now)
+    gain.linearRampToValueAtTime(heard ? gain.value : 0, now + SWITCH_FADE_SEC)
+    if (heard) gain.linearRampToValueAtTime(1, now + 2 * SWITCH_FADE_SEC)
+  }
+}
 
 async function loadAudioData(read: (signal: AbortSignal) => Promise<ArrayBuffer>, errorMessage: string) {
   comparisonRequest = null
@@ -456,46 +497,16 @@ export const useAudioStore = create<AudioState>((set, get) => ({
   },
 
   pause: () => {
+    stopPlayback()
     const { currentSource } = get()
-    if (currentSource) { currentSource.stop(); set({ isPlaying: false, currentSource: null }) }
-  },
-
-  // bass[0,1] warmth[2,3] vocal[4,5] brightness[6,7,8,9]
-  applyAxisGain: (axis: TestAxis, gainDb: number) => {
-    const { filters, gainNode } = get()
-    if (!gainNode || filters.length === 0) return
-    const { axisStates, selectedDevice } = useTestStore.getState()
-    const baseEQ = selectedDevice?.baseEQ
-    const activeGains: Record<TestAxis, number> = {
-      bass:       axis === 'bass'       ? gainDb : axisStates.bass.gain,
-      warmth:     axis === 'warmth'     ? gainDb : axisStates.warmth.gain,
-      vocal:      axis === 'vocal'      ? gainDb : axisStates.vocal.gain,
-      brightness: axis === 'brightness' ? gainDb : axisStates.brightness.gain,
-    }
-    const idxMap: Record<TestAxis, number[]> = {
-      bass: [0, 1], warmth: [2, 3], vocal: [4, 5], brightness: [6, 7, 8, 9],
-    }
-    const finalBands = combineEQ(baseEQ ?? filters.map(filter => ({ frequency: filter.frequency.value, gain: 0, type: filter.type as EQBand['type'] })),
-      filters.map((filter, i) => ({ frequency: filter.frequency.value, gain: activeGains[AXES.find(a => idxMap[a].includes(i))!], type: filter.type as EQBand['type'] })))
-    AXES.forEach(a => {
-      idxMap[a].forEach(i => {
-        if (filters[i]) {
-          const finalGain = finalBands[i].gain
-          filters[i].gain.value = finalGain
-        }
-      })
-    })
-    // Frequency-response headroom; perceptual loudness matching is separate.
-    gainNode.gain.value = Math.pow(10, getPreampDb(finalBands, get().audioContext?.sampleRate) / 20)
-  },
-
-  playWithAxisGain: async (axis: TestAxis, gainDb: number, start: number, duration: number) => {
-    get().applyAxisGain(axis, gainDb)
-    await get().playSegment(start, duration)
+    if (currentSource) { try { currentSource.stop() } catch {}; set({ isPlaying: false, currentSource: null }) }
   },
 
   playComparison: async (option, start, duration) => {
     if (get().isLoading) return
+    const test = useTestStore.getState()
+    const key = [test.currentStep === 'review' ? test.testResult : test.pair, test.currentStep, test.reviewFlipped, get().currentBuffer, start, duration]
+    if (playback && get().isPlaying && playback.key.every((value, i) => value === key[i])) return switchPlayback(option)
     const request = {}
     comparisonRequest = request
     set({ isLoading: true, error: null })
@@ -506,35 +517,41 @@ export const useAudioStore = create<AudioState>((set, get) => ({
       if (audioContext.state === 'suspended') await audioContext.resume()
       if (audioContext.state !== 'running') throw new Error('comparison-unavailable')
       get().pause()
-      const test = useTestStore.getState()
-      const { aGain, bGain } = test.getCurrentABGains()
-      const bandsFor = (gain: number) => {
-        const axisForBand = ['bass', 'bass', 'warmth', 'warmth', 'vocal', 'vocal', 'brightness', 'brightness', 'brightness', 'brightness'] as const
-        return combineEQ(test.selectedDevice!.baseEQ, test.selectedDevice!.baseEQ.map((band, i) => ({
-          ...band, gain: axisForBand[i] === test.currentAxis ? gain : test.axisStates[axisForBand[i]].gain,
-        })))
-      }
       const draft = test.testResult
       const review = test.currentStep === 'review'
-      if (!test.selectedDevice || (review && (!draft?.baseEQSnapshot || !draft.finalEQ))) throw new Error('comparison-unavailable')
-      const aBands = review ? (test.reviewFlipped ? draft!.finalEQ! : draft!.baseEQSnapshot!) : bandsFor(aGain)
-      const bBands = review ? (test.reviewFlipped ? draft!.baseEQSnapshot! : draft!.finalEQ!) : bandsFor(bGain)
+      if (!test.selectedDevice || (review ? !draft?.baseEQSnapshot || !draft.finalEQ : !test.pair)) throw new Error('comparison-unavailable')
+      const bandsOf = (curve: number[]) => test.selectedDevice!.baseEQ.map((band, i) => ({ ...band, gain: curve[i] }))
+      const aBands = review ? (test.reviewFlipped ? draft!.finalEQ! : draft!.baseEQSnapshot!) : bandsOf(test.pair!.A)
+      const bBands = review ? (test.reviewFlipped ? draft!.baseEQSnapshot! : draft!.finalEQ!) : bandsOf(test.pair!.B)
       const pair = await prepareComparison(currentBuffer, aBands, bBands, start, duration, audioContext.sampleRate)
       const latest = useTestStore.getState()
       if (comparisonRequest !== request) return
-      if (!['test', 'review'].includes(latest.currentStep) || latest.currentStep !== test.currentStep || latest.testResult !== draft || latest.comparisonOverride !== test.comparisonOverride || latest.currentRound !== test.currentRound || latest.selectedDevice !== test.selectedDevice || latest.currentAxis !== test.currentAxis || latest.comparisonFlipped !== test.comparisonFlipped || latest.reviewFlipped !== test.reviewFlipped || get().currentBuffer !== currentBuffer || get().audioContext !== audioContext) return
+      if (!['test', 'review'].includes(latest.currentStep) || latest.currentStep !== test.currentStep || latest.testResult !== draft || latest.comparisonOverride !== test.comparisonOverride || latest.currentRound !== test.currentRound || latest.selectedDevice !== test.selectedDevice || latest.pair !== test.pair || latest.reviewFlipped !== test.reviewFlipped || get().currentBuffer !== currentBuffer || get().audioContext !== audioContext) return
       const latestSegment = latest.getCurrentSegment()
       if (latestSegment?.start !== start || latestSegment.duration !== duration) return
-      const source = audioContext.createBufferSource()
-      source.buffer = pair[option]
       // EQ and matched levels are already in the PCM; bypass the live filter chain.
-      source.connect(audioContext.destination)
-      source.onended = () => {
-        source.disconnect()
-        if (get().currentSource === source) set({ currentSource: null, isPlaying: false })
+      const track = (side: 'A' | 'B') => {
+        const source = audioContext.createBufferSource(), gain = audioContext.createGain()
+        source.buffer = pair[side]
+        source.loop = true // 끝나기 직전에 바꿔도 이어서 비교할 수 있게 반복한다
+        gain.gain.value = side === option ? 1 : 0
+        source.connect(gain).connect(audioContext.destination)
+        return { source, gain }
       }
-      source.start()
-      set({ currentSource: source, isPlaying: true })
+      const a = track('A'), b = track('B')
+      const current: ComparisonPlayback = { key, context: audioContext, sources: { A: a.source, B: b.source }, gains: { A: a.gain, B: b.gain } }
+      a.source.onended = () => {
+        if (playback !== current) return
+        stopPlayback()
+        set({ currentSource: null, isPlaying: false })
+      }
+      // Schedule both slightly ahead so they start on the same sample.
+      const startAt = audioContext.currentTime + 0.01
+      a.source.start(startAt)
+      b.source.start(startAt)
+      a.source.stop(startAt + MAX_LOOP_SEC)
+      playback = current
+      set({ currentSource: a.source, isPlaying: true })
     } catch (error) {
       if (comparisonRequest === request) set({ error: error instanceof Error && error.message === 'comparison-silent' ? 'comparison-silent' : 'comparison-unavailable', isPlaying: false })
     } finally {
@@ -560,6 +577,7 @@ export const useAudioStore = create<AudioState>((set, get) => ({
 
   cleanup: () => {
     comparisonRequest = null
+    stopPlayback()
     audioLoadController?.abort()
     audioLoadController = null
     const { currentSource, audioContext } = get()
@@ -602,7 +620,9 @@ export const useTestStore = create<TestState>((set, get) => ({
   selectedSegment: null,
   segments: [],
   manualMode: false,
-  axisStates: makeAxisStates(),
+  search: null,
+  searchSeed: 0,
+  pair: null,
   currentRound: 1,
   responses: [],
   testResult: null,
@@ -611,18 +631,9 @@ export const useTestStore = create<TestState>((set, get) => ({
   currentAxis: 'bass',
   roundStartTime: Date.now(),
   lastPlayedSegmentStart: null,
-  comparisonFlipped: Math.random() < 0.5,
-  roundBudget: BAYESIAN_TOTAL_ROUNDS,
+  roundBudget: DEFAULT_TEST_ROUNDS,
   reviewFlipped: false,
   comparisonOverride: null,
-
-  // Randomize the visible labels once per round; keep replay assignments stable.
-  getCurrentABGains: () => {
-    const { axisStates, currentAxis, comparisonFlipped, comparisonOverride } = get()
-    if (comparisonOverride?.aGain != null && comparisonOverride.bGain != null) return { aGain: comparisonOverride.aGain, bGain: comparisonOverride.bGain }
-    const { low, high } = preferenceCandidates(axisStates[currentAxis].search)
-    return comparisonFlipped ? { aGain: high, bGain: low } : { aGain: low, bGain: high }
-  },
 
   // 현재 라운드에 사용할 세그먼트
   // - manualMode ON : 사용자가 지정한 selectedSegment
@@ -662,43 +673,30 @@ export const useTestStore = create<TestState>((set, get) => ({
   },
 
   setCurrentStep:     (step)    => set({ currentStep: step }),
-  setSelectedDevice:  (device)  => set({ selectedDevice: device, axisStates: makeAxisStates(device) }),
+  setSelectedDevice:  (device)  => set({ selectedDevice: device, ...startSearch(device) }),
   setSelectedAudioType:(type)   => set({ selectedAudioType: type }),
   setSelectedSegment: (segment) => set({ selectedSegment: segment, comparisonOverride: null }),
   setSegments:        (segments)=> set({ segments }),
   setManualMode:      (manual)  => set({ manualMode: manual }),
 
-  // Explicit response likelihood on a bounded grid. Unsure supplies no evidence.
+  // Unsure supplies no evidence.
   processResponse: (choice) => {
     const state = get()
-    if (state.isTestComplete || state.currentStep !== 'test' || !state.selectedDevice) return
+    const { currentRound, currentAxis, search, searchSeed, pair } = state
+    if (state.isTestComplete || state.currentStep !== 'test' || !state.selectedDevice || !search || !pair) return
 
-    const { currentRound, axisStates, currentAxis } = state
-    const { aGain, bGain } = state.getCurrentABGains()
-    if (Math.abs(aGain - bGain) < 1e-9) choice = 'unsure'
-    const s = answerAxis(axisStates[currentAxis], aGain, bGain, choice)
-
-    const newAxisStates = { ...axisStates, [currentAxis]: s }
-    // Keep a skipped axis from consuming the remaining rounds. First balance
-    // attempts, then use width to break ties; every axis gets four opportunities.
-    const attempts = (axis: TestAxis) => state.responses.filter(r => r.axis === axis).length + (axis === currentAxis ? 1 : 0)
-    const nextAxis = AXES.reduce((a, b) => attempts(a) !== attempts(b)
-      ? (attempts(a) < attempts(b) ? a : b)
-      : (newAxisStates[a].bayesStd >= newAxisStates[b].bayesStd ? a : b))
-
+    const nextSearch = updateCurveSearch(search, pair.A, pair.B, choice)
     const currentSeg = state.getCurrentSegment()
 
     set({
-      axisStates: newAxisStates,
+      ...withPair(nextSearch, searchSeed, currentRound + 1),
       currentRound: currentRound + 1,
-      currentAxis: nextAxis,
       roundStartTime: Date.now(),
       lastPlayedSegmentStart: currentSeg ? currentSeg.start : null,
-      comparisonFlipped: Math.random() < 0.5,
       comparisonOverride: null,
       responses: [...state.responses, {
         round: currentRound, axis: currentAxis, choice,
-        aGain, bGain,
+        aCurve: pair.A, bCurve: pair.B,
         segmentStart: currentSeg?.start, segmentDuration: currentSeg?.duration,
         responseTime: Date.now() - state.roundStartTime,
       }],
@@ -709,25 +707,11 @@ export const useTestStore = create<TestState>((set, get) => ({
 
   completeTest: (earlyStop = false) => {
     const state = get()
-    if (!state.selectedDevice || state.currentStep !== 'test') return
-    const { axisStates } = state
-    const gainOf = (axis: TestAxis) => {
-      const range = getAxisGainRange(state.selectedDevice!.baseEQ, axis)
-      return Math.max(range.min, Math.min(range.max, axisStates[axis].gain))
-    }
-
-    const personalizationDelta: EQBand[] = [
-      { frequency: 32,    gain: gainOf('bass'),       type: 'lowshelf'  },
-      { frequency: 64,    gain: gainOf('bass'),       type: 'peaking'   },
-      { frequency: 125,   gain: gainOf('warmth'),     type: 'peaking'   },
-      { frequency: 250,   gain: gainOf('warmth'),     type: 'peaking'   },
-      { frequency: 500,   gain: gainOf('vocal'),      type: 'peaking'   },
-      { frequency: 1000,  gain: gainOf('vocal'),      type: 'peaking'   },
-      { frequency: 2000,  gain: gainOf('brightness'), type: 'peaking'   },
-      { frequency: 4000,  gain: gainOf('brightness'), type: 'peaking'   },
-      { frequency: 8000,  gain: gainOf('brightness'), type: 'peaking'   },
-      { frequency: 16000, gain: gainOf('brightness'), type: 'highshelf' },
-    ]
+    if (!state.selectedDevice || !state.search || state.currentStep !== 'test') return
+    const baseEQ = state.selectedDevice.baseEQ.map(b => ({ ...b }))
+    const estimate = estimateCurve(state.search)
+    const finalEQ = baseEQ.map((band, i) => ({ ...band, gain: estimate[i] }))
+    const personalizationDelta = baseEQ.map((band, i) => ({ ...band, gain: clampGain(Math.round((estimate[i] - band.gain) * 10) / 10) || 0 }))
 
     const resultId = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
@@ -743,11 +727,11 @@ export const useTestStore = create<TestState>((set, get) => ({
       earlyStop,
       createdAt: new Date().toISOString(),
       schemaVersion: 2,
-      algorithmVersion: 'preference-grid-v3',
+      algorithmVersion: 'curve-v1',
       roundBudget: state.roundBudget,
       deviceVersion: state.selectedDevice.version,
-      baseEQSnapshot: state.selectedDevice.baseEQ.map(b => ({ ...b })),
-      finalEQ: combineEQ(state.selectedDevice.baseEQ, personalizationDelta),
+      baseEQSnapshot: baseEQ,
+      finalEQ,
     }
 
     set({
@@ -790,20 +774,18 @@ export const useTestStore = create<TestState>((set, get) => ({
     const state = get()
     if (!['test', 'review'].includes(state.currentStep) || !state.selectedDevice || !state.responses.length) return
     const responses = state.responses.slice(0, -1), last = state.responses[state.responses.length - 1]
-    const axisStates = makeAxisStates(state.selectedDevice)
-    for (const response of responses) {
-      axisStates[response.axis] = answerAxis(axisStates[response.axis], response.aGain!, response.bGain!, response.choice)
-    }
-    set({ responses, axisStates, currentRound: last.round, currentAxis: last.axis,
-      comparisonOverride: last, comparisonFlipped: last.aGain! > last.bGain!,
+    let search = newSearch(state.selectedDevice, state.searchSeed)
+    for (const response of responses) search = updateCurveSearch(search, response.aCurve!, response.bCurve!, response.choice)
+    set({ responses, search, currentRound: last.round, currentAxis: last.axis,
+      pair: { A: last.aCurve!, B: last.bCurve! }, comparisonOverride: last,
       currentStep: 'test', testResult: null, isTestComplete: false, roundStartTime: Date.now(),
       lastPlayedSegmentStart: responses[responses.length - 1]?.segmentStart ?? null })
   },
 
   // 테스트 진행 데이터만 수동 초기화 (세그먼트·기기 선택은 유지)
   resetTestProgress: () => set({
-    axisStates: makeAxisStates(get().selectedDevice),
-    roundBudget: BAYESIAN_TOTAL_ROUNDS,
+    ...startSearch(get().selectedDevice),
+    roundBudget: DEFAULT_TEST_ROUNDS,
     reviewFlipped: false,
     comparisonOverride: null,
     currentRound: 1,
@@ -811,10 +793,8 @@ export const useTestStore = create<TestState>((set, get) => ({
     testResult: null,
     resultPersisted: null,
     isTestComplete: false,
-    currentAxis: 'bass',
     roundStartTime: Date.now(),
     lastPlayedSegmentStart: null,
-    comparisonFlipped: Math.random() < 0.5,
   }),
 
   resetTest: () => set({
@@ -824,8 +804,8 @@ export const useTestStore = create<TestState>((set, get) => ({
     selectedSegment: null,
     segments: [],
     manualMode: false,
-    axisStates: makeAxisStates(),
-    roundBudget: BAYESIAN_TOTAL_ROUNDS,
+    ...startSearch(null),
+    roundBudget: DEFAULT_TEST_ROUNDS,
     reviewFlipped: false,
     comparisonOverride: null,
     currentRound: 1,
@@ -833,9 +813,7 @@ export const useTestStore = create<TestState>((set, get) => ({
     testResult: null,
     resultPersisted: null,
     isTestComplete: false,
-    currentAxis: 'bass',
     roundStartTime: Date.now(),
     lastPlayedSegmentStart: null,
-    comparisonFlipped: Math.random() < 0.5,
   }),
 }))

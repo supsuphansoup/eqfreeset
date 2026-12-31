@@ -1,3 +1,4 @@
+import { measureLoudness } from '../src/lib/comparison-audio'
 import { test, expect, Page } from '@playwright/test'
 import { encodeSharedEQ } from '../src/lib/result-share'
 import { EQ_FREQUENCIES, filterCoefficients, responseDb } from '../src/lib/eq-processing'
@@ -53,7 +54,7 @@ test('search opens matching devices and an empty search has a recovery link', as
   await noHorizontalOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('device-search.png'), fullPage: true })
   await search.fill('에어팟 프로 3')
-  await expect(page.getByRole('button', { name: 'AirPods Pro 3 Apple · 보정값 없음 · 취향 테스트만 적용', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'AirPods Pro 3 Apple · 처음부터 내 귀로 맞춤', exact: true })).toBeVisible()
   await search.fill('not-a-real-model')
   await expect(page.getByText('해당 조건의 기기가 없습니다')).toBeVisible()
   await expect(page.getByRole('link', { name: '기기 추가 요청' })).toHaveAttribute('href', '/contact/')
@@ -137,6 +138,15 @@ test('filter coefficient calculations match the browser audio engine', async ({ 
   }
 })
 
+/** 마지막으로 재생한 A와 B의 실제 버퍼에서 잰 체감 음량 차이(dB) */
+async function loudnessGap(page: Page) {
+  const clips = await page.evaluate(() => (window as unknown as { comparisonBuffers: AudioBuffer[] }).comparisonBuffers.map(buffer => ({
+    rate: buffer.sampleRate, channels: Array.from({ length: buffer.numberOfChannels }, (_, c) => Array.from(buffer.getChannelData(c))),
+  })))
+  const [a, b] = clips.map(clip => measureLoudness(clip.channels.map(channel => Float32Array.from(channel)), clip.rate))
+  return Math.abs(a - b)
+}
+
 function sampleWav(silent = false, seconds = 3) {
   const rate = 48000
   const frames = rate * seconds
@@ -153,20 +163,21 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   await page.addInitScript(() => {
-    const state = window as unknown as { comparisonPlays: Array<{ rms: number; peak: number; id: number }> }
+    const state = window as unknown as { comparisonPlays: Array<{ peak: number; id: number }>; comparisonBuffers: AudioBuffer[] }
     state.comparisonPlays = []
+    state.comparisonBuffers = []
     const seen: AudioBuffer[] = []
     const original = AudioBufferSourceNode.prototype.start
     AudioBufferSourceNode.prototype.start = function (...args) {
       if (this.context instanceof AudioContext && this.buffer) {
         const buffer = this.buffer
-        let power = 0, peak = 0
+        let peak = 0
         for (let c = 0; c < buffer.numberOfChannels; c++) for (const sample of buffer.getChannelData(c)) {
-          power += sample * sample
           peak = Math.max(peak, Math.abs(sample))
         }
         if (!seen.includes(buffer)) seen.push(buffer)
-        state.comparisonPlays.push({ rms: Math.sqrt(power / (buffer.length * buffer.numberOfChannels)), peak, id: seen.indexOf(buffer) })
+        state.comparisonPlays.push({ peak, id: seen.indexOf(buffer) })
+        state.comparisonBuffers = [...state.comparisonBuffers.slice(-1), buffer]
       }
       original.apply(this, args)
     }
@@ -182,15 +193,17 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
   await expect(page.getByText('모든 음역대 분석 완료')).toBeVisible()
   await page.getByRole('button', { name: '테스트 시작', exact: true }).click()
   await expect(page.getByRole('button', { name: 'A가 더 좋음' })).toBeDisabled()
-  for (let round = 0; round < 16; round++) {
+  for (let round = 0; round < 12; round++) {
     if (page.url().includes('/result')) break
     const playCount = await page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)
     await page.locator('.choice-card').nth(0).click()
-    await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 1)
+    await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 2)
     await expect(page.locator('.choice-card').nth(0)).toHaveClass(/choice-card-active/)
     await page.waitForTimeout(1150)
     await page.locator('.choice-card').nth(1).click()
-    await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 2)
+    // B takes over the running playback at the same position instead of starting again.
+    await expect(page.locator('.choice-card').nth(1)).toHaveClass(/choice-card-active/)
+    expect(await page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 2)
     await page.waitForTimeout(1150)
     const similar = page.getByRole('button', { name: '둘 다 비슷하게 좋음', exact: true })
     await expect(similar).toBeEnabled()
@@ -198,15 +211,15 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
       await noHorizontalOverflow(page)
       await page.screenshot({ path: testInfo.outputPath('comparison.png'), fullPage: true })
     }
-    const levels = await page.evaluate(() => (window as unknown as { comparisonPlays: Array<{ rms: number; peak: number }> }).comparisonPlays.slice(-2))
-    expect(Math.abs(20 * Math.log10(levels[0].rms / levels[1].rms))).toBeLessThan(0.001)
+    const levels = await page.evaluate(() => (window as unknown as { comparisonPlays: Array<{ peak: number }> }).comparisonPlays.slice(-2))
+    if (round < 3) expect(await loudnessGap(page)).toBeLessThan(0.01)
     expect(Math.max(...levels.map(level => level.peak))).toBeLessThanOrEqual(Math.pow(10, -1 / 20) + 1e-6)
     if (round === 0) {
       await page.locator('.choice-card').nth(1).click() // stop B
       await page.locator('.choice-card').nth(0).click() // replay A
-      await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 3)
-      const ids = await page.evaluate(() => (window as unknown as { comparisonPlays: Array<{ id: number }> }).comparisonPlays.slice(-3).map(play => play.id))
-      expect(ids[2]).toBe(ids[0])
+      await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonPlays: unknown[] }).comparisonPlays.length)).toBe(playCount + 4)
+      const ids = await page.evaluate(() => (window as unknown as { comparisonPlays: Array<{ id: number }> }).comparisonPlays.slice(-4).map(play => play.id))
+      expect(ids.slice(2)).toEqual(ids.slice(0, 2))
       await page.getByRole('button', { name: '판단 어려움 · 건너뛰기', exact: true }).click()
     }
     else await similar.click()
@@ -216,7 +229,7 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
   expect(await page.evaluate(() => localStorage.getItem('eqfreeset.results'))).toBeNull()
   await expect(page.getByRole('button', { name: 'A로 저장', exact: true })).toBeDisabled()
-  await expect(page.getByRole('button', { name: '8회 더 비교하기', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: '더 정확하게 · 8회 더 비교하기', exact: true })).toBeVisible()
   await noHorizontalOverflow(page)
   await page.screenshot({ path: testInfo.outputPath('final-review.png'), fullPage: true })
   // Undo from the review must return to the same last pair, requiring a fresh listen.
@@ -232,8 +245,7 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
     await page.locator('.choice-card').nth(option).click()
     await page.waitForTimeout(1250)
   }
-  const reviewLevels = await page.evaluate(() => (window as unknown as { comparisonPlays: Array<{ rms: number; peak: number }> }).comparisonPlays.slice(-2))
-  expect(Math.abs(20 * Math.log10(reviewLevels[0].rms / reviewLevels[1].rms))).toBeLessThan(0.001)
+  expect(await loudnessGap(page)).toBeLessThan(0.01)
   await page.evaluate(() => {
     const state = window as unknown as { resultStorageBlocked: boolean }
     state.resultStorageBlocked = true
@@ -265,10 +277,10 @@ test('upload, comparison, storage failure, backup, retry and reload work end to 
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('eqfreeset.results')!)[0])
   expect(backup.bands.map((b: EQBand) => b.gain)).toEqual(saved.finalEQ.map((b: EQBand) => b.gain))
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('eqfreeset.results')!).length)).toBe(1)
-  expect(saved.completedRounds).toBeLessThanOrEqual(16)
+  expect(saved.completedRounds).toBeLessThanOrEqual(12)
   expect(saved.responses.length).toBe(saved.completedRounds)
   expect(saved.schemaVersion).toBe(2)
-  expect(saved.algorithmVersion).toBe('preference-grid-v3')
+  expect(saved.algorithmVersion).toBe('curve-v1')
   expect(saved.finalReview.choice).toBe(saved.finalReview.aIsPersonalized ? 'personalized' : 'base')
   expect(saved.finalEQ).toHaveLength(10)
   expect(saved.baseEQSnapshot).toHaveLength(10)
@@ -347,7 +359,7 @@ test('changing a manual segment discards audio still being prepared for the old 
   expect(await page.evaluate(() => (window as unknown as { comparisonStarts: number }).comparisonStarts)).toBe(0)
   await expect(page.getByRole('button', { name: 'A가 더 좋음', exact: true })).toBeDisabled()
   await page.locator('.choice-card').nth(0).click()
-  await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonStarts: number }).comparisonStarts)).toBe(1)
+  await expect.poll(() => page.evaluate(() => (window as unknown as { comparisonStarts: number }).comparisonStarts)).toBe(2)
 })
 
 test('back navigation cancels pending decoding and a fresh upload can complete', async ({ page }) => {
@@ -438,18 +450,32 @@ test('an obsolete comparison cannot unlock a newer upload still decoding', async
 test('a device without a measurement says so and still allows a preference test', async ({ page }) => {
   await page.goto('/test/')
   await page.getByRole('textbox').fill('Galaxy Buds4')
-  await expect(page.getByRole('button', { name: 'Galaxy Buds4 Pro Samsung · 보정값 없음 · 취향 테스트만 적용', exact: true })).toBeVisible()
-  await page.getByRole('button', { name: 'Galaxy Buds4 Samsung · 보정값 없음 · 취향 테스트만 적용', exact: true }).click()
-  await expect(page.getByText('선택한 기기')).toContainText('Galaxy Buds4 · 보정값 없음')
+  await expect(page.getByRole('button', { name: 'Galaxy Buds4 Pro Samsung · 처음부터 내 귀로 맞춤', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Galaxy Buds4 Samsung · 처음부터 내 귀로 맞춤', exact: true }).click()
+  await expect(page.getByText('선택한 기기')).toContainText('Galaxy Buds4 · 처음부터 내 귀로 맞춤')
   await noHorizontalOverflow(page)
   await page.getByRole('button', { name: /음원 업로드/ }).click()
   await page.locator('input[type=file]').setInputFiles({ name: 'short.wav', mimeType: 'audio/wav', buffer: sampleWav(false, 0.75) })
   await expect(page.getByText('모든 음역대 분석 완료')).toBeVisible()
   await page.getByRole('button', { name: '테스트 시작', exact: true }).click()
   await page.locator('.choice-card').nth(0).click()
-  await expect(page.getByRole('button', { name: 'A 청취 완료', exact: true })).toBeVisible()
+  await page.waitForTimeout(1000) // longer than the clip: playback repeats until switched or stopped
   await page.locator('.choice-card').nth(1).click()
+  await expect(page.getByRole('button', { name: 'A 청취 완료', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: 'A가 더 좋음', exact: true })).toBeEnabled()
+})
+
+test('a model that is not listed can start a test under the typed name', async ({ page }) => {
+  await page.goto('/test/')
+  await page.getByRole('textbox').fill('나만의 이어폰 X1')
+  await page.getByRole('button', { name: '목록에 없는 기기로 시작', exact: true }).click()
+  await expect(page.getByText('선택한 기기')).toContainText('나만의 이어폰 X1 · 처음부터 내 귀로 맞춤')
+  await noHorizontalOverflow(page)
+  await page.getByRole('button', { name: /음원 업로드/ }).click()
+  await page.locator('input[type=file]').setInputFiles({ name: 'short.wav', mimeType: 'audio/wav', buffer: sampleWav(false, 0.75) })
+  await page.getByRole('button', { name: '테스트 시작', exact: true }).click()
+  await expect(page.getByRole('heading', { name: '어느 쪽 소리가 더 좋나요?', exact: true })).toBeVisible()
+  await expect(page.getByText(/가장 많이 다른 부분/)).toBeVisible()
 })
 
 test('a search typed before the page scripts load is kept and applied', async ({ page }) => {

@@ -60,8 +60,8 @@ const content: GuideContent = {
       {
         heading: '5. EQ FreeSet 테스트에 적용된 원칙',
         blocks: [
-          { type: 'p', text: 'EQ FreeSet은 A/B의 dB 값을 숨기고 같은 구간을 비교합니다. 두 후보를 실제 필터로 렌더링한 뒤 RMS 음량을 낮은 쪽에 맞춥니다. 더 큰 소리를 선호하는 영향을 줄이기 위한 처리이며, 체감 음량이 완전히 같다는 뜻은 아닙니다.' },
-          { type: 'p', text: '저음·온기·보컬·밝기의 대역 에너지를 바탕으로 비교 구간을 고릅니다. 둘 다 비슷하게 좋으면 “둘 다 비슷하게 좋음”, 차이가 안 들리거나 판단하기 어려우면 “판단 어려움”을 선택하세요. 기본 16회 후 기본 EQ와 전체 추천 EQ를 다시 비교해 저장하며, 원하면 최대 32회까지 더 비교하거나 직전 선택을 취소할 수 있습니다. 추천값이 모든 음악에서 최적인 것은 아닙니다.' },
+          { type: 'p', text: 'EQ FreeSet은 A/B의 dB 값을 숨기고 같은 구간을 비교합니다. 두 후보를 실제 필터로 렌더링한 뒤 체감 음량(LUFS)을 낮은 쪽에 맞춥니다. 더 큰 소리를 선호하는 영향을 줄이기 위한 처리이며, 체감 음량이 완전히 같다는 뜻은 아닙니다.' },
+          { type: 'p', text: '저음·온기·보컬·밝기의 대역 에너지를 바탕으로 비교 구간을 고릅니다. 둘 다 비슷하게 좋으면 “둘 다 비슷하게 좋음”, 차이가 안 들리거나 판단하기 어려우면 “판단 어려움”을 선택하세요. 기본 12회 후 기본 EQ와 전체 추천 EQ를 다시 비교해 저장하며, 원하면 최대 28회까지 더 비교하거나 직전 선택을 취소할 수 있습니다. 추천값이 모든 음악에서 최적인 것은 아닙니다.' },
         ],
       },
     ],
@@ -125,8 +125,8 @@ const content: GuideContent = {
       {
         heading: '5. How the EQ FreeSet Test Applies These Principles',
         blocks: [
-          { type: 'p', text: 'EQ FreeSet hides the A/B dB values and compares the same passage. Both candidates are rendered through the actual filters and attenuated to the lower RMS level. This reduces level bias without guaranteeing identical perceived loudness.' },
-          { type: 'p', text: 'Passages are selected using band energy for bass, warmth, vocal and brightness. Choose Similar when you like both equally; choose Cannot judge if you cannot hear a difference or decide. After 16 comparisons, compare the device EQ with the whole proposal before saving. You can undo the last choice or extend to 32 comparisons. The proposal is not guaranteed to be optimal for every track.' },
+          { type: 'p', text: 'EQ FreeSet hides the A/B dB values and compares the same passage. Both candidates are rendered through the actual filters and attenuated to the lower loudness (LUFS). This reduces level bias without guaranteeing identical perceived loudness.' },
+          { type: 'p', text: 'Passages are selected using band energy for bass, warmth, vocal and brightness. Choose Similar when you like both equally; choose Cannot judge if you cannot hear a difference or decide. After 12 comparisons, compare the device EQ with the whole proposal before saving. You can undo the last choice or extend to 28 comparisons. The proposal is not guaranteed to be optimal for every track.' },
         ],
       },
     ],
@@ -190,8 +190,8 @@ const content: GuideContent = {
       {
         heading: '5. EQ FreeSet测试运用的原则',
         blocks: [
-          { type: 'p', text: 'EQ FreeSet隐藏A/B的dB数值，并比较相同片段。两种设置均经过实际滤波器渲染，再衰减至较低的RMS音量，以减少音量偏差。这不保证感知响度完全相同。' },
-          { type: 'p', text: '测试根据低音、温暖感、人声和明亮度的频段能量选择片段。两者同样喜欢时选“差不多”；听不出区别或难以判断时请跳过。比较16次后，再比较设备基础EQ与完整推荐EQ后保存。可以撤销上次选择，或增加至32次比较。推荐值不保证适合所有音乐。' },
+          { type: 'p', text: 'EQ FreeSet隐藏A/B的dB数值，并比较相同片段。两种设置均经过实际滤波器渲染，再衰减至较低的响度（LUFS），以减少音量偏差。这不保证感知响度完全相同。' },
+          { type: 'p', text: '测试根据低音、温暖感、人声和明亮度的频段能量选择片段。两者同样喜欢时选“差不多”；听不出区别或难以判断时请跳过。比较12次后，再比较设备基础EQ与完整推荐EQ后保存。可以撤销上次选择，或增加至28次比较。推荐值不保证适合所有音乐。' },
         ],
       },
     ],
@@ -255,8 +255,8 @@ const content: GuideContent = {
       {
         heading: '5. EQ FreeSetのテストに取り入れた原則',
         blocks: [
-          { type: 'p', text: 'EQ FreeSetはA/BのdB値を隠し、同じ区間を比較します。両方を実際のフィルターでレンダリングし、低い方のRMS音量に合わせて減衰させます。音量による偏りを減らす処理であり、知覚上の音量が完全に同じとは限りません。' },
-          { type: 'p', text: '低音・温かみ・ボーカル・明るさの帯域エネルギーから区間を選びます。両方同じくらい好きなら「同じくらい」、違いが聞こえない・判断が難しい場合はスキップしてください。16回比較した後、機器の基本EQとおすすめ全体を聴き比べて保存します。直前の選択を取り消すか、最大32回まで追加比較できます。すべての音楽で最適になる保証はありません。' },
+          { type: 'p', text: 'EQ FreeSetはA/BのdB値を隠し、同じ区間を比較します。両方を実際のフィルターでレンダリングし、低い方の体感音量（LUFS）に合わせて減衰させます。音量による偏りを減らす処理であり、知覚上の音量が完全に同じとは限りません。' },
+          { type: 'p', text: '低音・温かみ・ボーカル・明るさの帯域エネルギーから区間を選びます。両方同じくらい好きなら「同じくらい」、違いが聞こえない・判断が難しい場合はスキップしてください。12回比較した後、機器の基本EQとおすすめ全体を聴き比べて保存します。直前の選択を取り消すか、最大28回まで追加比較できます。すべての音楽で最適になる保証はありません。' },
         ],
       },
     ],

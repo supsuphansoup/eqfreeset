@@ -20,7 +20,7 @@ const CONTENT: Record<LangCode, PrivacyData> = {
         heading: '1. 처리하는 정보와 목적',
         body: [
           'EQ FreeSet은 회원가입이나 로그인을 요구하지 않습니다. 다만 아래 정보는 외부 서비스를 통해 처리됩니다.',
-          '방문 통계 (Google Analytics, Microsoft Clarity): 방문한 페이지와 시각, 유입 경로, 브라우저·기기 종류, 대략적인 지역, 쿠키 식별자, 클릭·스크롤 등 화면 사용 기록, 테스트 시작·완료와 고른 이어폰 모델. 서비스 개선과 이용 통계에 씁니다. IP 주소는 접속 과정에서 각 서비스에 전달됩니다.',
+          '방문 통계 (Google Analytics, Microsoft Clarity): 방문한 페이지와 시각, 유입 경로, 브라우저·기기 종류, 대략적인 지역, 쿠키 식별자, 클릭·스크롤 등 화면 사용 기록, 테스트 시작·완료, 고른 이어폰 모델과 마지막 비교에서 고른 쪽. 서비스 개선과 이용 통계에 씁니다. IP 주소는 접속 과정에서 각 서비스에 전달됩니다.',
           '문의 (Formspree): 문의 내용과 선택 입력한 이메일 주소. 답변에만 씁니다.',
           '사이트 제공 (Cloudflare): 접속 과정에서 IP 주소 등 접속 기록이 처리될 수 있습니다. 사이트 전송과 보안에 필요합니다.',
         ],
@@ -80,7 +80,7 @@ const CONTENT: Record<LangCode, PrivacyData> = {
         heading: '1. What Is Processed and Why',
         body: [
           'EQ FreeSet has no accounts or login. The following information is processed through external services.',
-          'Visit statistics (Google Analytics, Microsoft Clarity): pages and times visited, referrer, browser and device type, approximate region, cookie identifiers, on-page usage such as clicks and scrolling, test starts and completions, and the earphone model you choose. Used to improve the service and measure usage. Your IP address is transmitted to these services when you connect.',
+          'Visit statistics (Google Analytics, Microsoft Clarity): pages and times visited, referrer, browser and device type, approximate region, cookie identifiers, on-page usage such as clicks and scrolling, test starts and completions, the earphone model you choose, and which side you pick in the final comparison. Used to improve the service and measure usage. Your IP address is transmitted to these services when you connect.',
           'Contact form (Formspree): your message and, if you enter one, your email address. Used only to reply.',
           'Site delivery (Cloudflare): connection logs such as IP addresses may be processed to deliver and secure the site.',
         ],
@@ -140,7 +140,7 @@ const CONTENT: Record<LangCode, PrivacyData> = {
         heading: '1. 处理的信息与目的',
         body: [
           'EQ FreeSet不要求注册或登录，但以下信息会通过外部服务处理。',
-          '访问统计（Google Analytics、Microsoft Clarity）：访问的页面与时间、来源、浏览器与设备类型、大致地区、Cookie标识符、点击和滚动等页面使用记录、测试的开始与完成，以及所选的耳机型号。用于改进服务和统计使用情况。连接时IP地址会传送给这些服务。',
+          '访问统计（Google Analytics、Microsoft Clarity）：访问的页面与时间、来源、浏览器与设备类型、大致地区、Cookie标识符、点击和滚动等页面使用记录、测试的开始与完成、所选的耳机型号，以及最后比较中的选择。用于改进服务和统计使用情况。连接时IP地址会传送给这些服务。',
           '联系表单（Formspree）：留言内容，以及您选填的邮箱地址。仅用于回复。',
           '网站传输（Cloudflare）：为传输和保护网站，可能处理IP地址等连接记录。',
         ],
@@ -200,7 +200,7 @@ const CONTENT: Record<LangCode, PrivacyData> = {
         heading: '1. 取り扱う情報と目的',
         body: [
           'EQ FreeSetは会員登録やログインを必要としません。ただし、以下の情報は外部サービスを通じて処理されます。',
-          'アクセス統計（Google Analytics、Microsoft Clarity）：閲覧したページと日時、参照元、ブラウザ・端末の種類、おおよその地域、Cookie識別子、クリックやスクロールなどの画面利用記録、テストの開始・完了、選択したイヤホンの機種。サービス改善と利用統計に使用します。IPアドレスは接続時に各サービスへ送信されます。',
+          'アクセス統計（Google Analytics、Microsoft Clarity）：閲覧したページと日時、参照元、ブラウザ・端末の種類、おおよその地域、Cookie識別子、クリックやスクロールなどの画面利用記録、テストの開始・完了、選択したイヤホンの機種、最終比較で選んだ側。サービス改善と利用統計に使用します。IPアドレスは接続時に各サービスへ送信されます。',
           'お問い合わせ（Formspree）：お問い合わせ内容と、任意で入力したメールアドレス。返信のみに使用します。',
           'サイトの配信（Cloudflare）：サイトの配信と保護のため、IPアドレスなどの接続記録が処理される場合があります。',
         ],

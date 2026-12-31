@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test'
-import { matchComparisonLevels, measureChannels } from '../src/lib/comparison-audio'
-import { useAudioStore, useTestStore, type DeviceProfile } from '../src/lib/audio-store'
-import { combineEQ, EQ_FREQUENCIES, getAxisGainRange } from '../src/lib/eq-processing'
+import { matchComparisonLevels, measureChannels, measureLoudness } from '../src/lib/comparison-audio'
+import { createCustomDevice, useAudioStore, useTestStore, type DeviceProfile } from '../src/lib/audio-store'
+import { EQ_FREQUENCIES } from '../src/lib/eq-processing'
+import { validBands } from '../src/lib/result-share'
 import { getAllDevices } from '../src/lib/device-db'
-import { writeFile } from 'node:fs/promises'
 
 const device = (): DeviceProfile => ({
   id: 'test-flat', brand: 'Test', name: 'Test', alias: [], version: 'test-v1',
@@ -13,50 +13,71 @@ const device = (): DeviceProfile => ({
 function startTest() {
   useTestStore.getState().resetTest()
   useTestStore.getState().setSelectedDevice(device())
-  useTestStore.setState({ currentStep: 'test', comparisonFlipped: false })
+  useTestStore.setState({ currentStep: 'test' })
 }
 
-test('comparison RMS matches across both channels without gain or sample clipping', () => {
-  const a = [new Float32Array([0, 2, -2, 0]), new Float32Array([0, 0, 0, 0])]
-  const b = [new Float32Array([0, 0.2, -0.2, 0]), new Float32Array([0, 0.8, -0.8, 0])]
-  const { aLevel, bLevel } = matchComparisonLevels(a, b)
+const tone = (frequency: number, amplitude: number, sampleRate = 48000, seconds = 2) =>
+  Float32Array.from({ length: sampleRate * seconds }, (_, i) => amplitude * Math.sin(2 * Math.PI * frequency * i / sampleRate))
+
+test('loudness follows ITU-R BS.1770 at every common sample rate', () => {
+  for (const rate of [44100, 48000, 96000]) {
+    // Reference point of the Recommendation: a 0 dBFS 997 Hz sine in one channel reads -3.01 LUFS.
+    expect(measureLoudness([tone(997, 1, rate)], rate)).toBeCloseTo(-3.01, 1)
+    expect(measureLoudness([tone(997, 1, rate), tone(997, 1, rate)], rate)).toBeCloseTo(0, 1)
+  }
+  // Gating: silence after the music must not lower the reading.
+  const padded = new Float32Array(48000 * 6)
+  padded.set(tone(997, 0.5))
+  expect(Math.abs(measureLoudness([padded], 48000) - measureLoudness([tone(997, 0.5)], 48000))).toBeLessThan(0.5)
+  expect(measureLoudness([new Float32Array(48000)], 48000)).toBe(-Infinity)
+})
+
+test('comparison loudness matches across both channels without gain or sample clipping', () => {
+  // Equal RMS would leave the bass-heavy side clearly quieter.
+  const a = [tone(50, 0.9), tone(50, 0.9)], b = [tone(3000, 0.4), new Float32Array(96000)]
+  const { aLevel, bLevel } = matchComparisonLevels(a, b, 48000)
   expect(aLevel).toBeLessThanOrEqual(1)
   expect(bLevel).toBeLessThanOrEqual(1)
   const apply = (channels: Float32Array[], gain: number) => channels.map(channel => channel.map(value => value * gain))
-  const am = measureChannels(apply(a, aLevel)), bm = measureChannels(apply(b, bLevel))
-  expect(am.rms).toBeCloseTo(bm.rms, 7)
-  expect(Math.max(am.peak, bm.peak)).toBeLessThanOrEqual(Math.pow(10, -1 / 20) + 1e-7)
+  const matchedA = apply(a, aLevel), matchedB = apply(b, bLevel)
+  expect(measureLoudness(matchedA, 48000)).toBeCloseTo(measureLoudness(matchedB, 48000), 3)
+  expect(Math.max(measureChannels(matchedA).peak, measureChannels(matchedB).peak)).toBeLessThanOrEqual(Math.pow(10, -1 / 20) + 1e-6)
+  expect(Math.abs(20 * Math.log10(measureChannels(matchedA).rms / measureChannels(matchedB).rms))).toBeGreaterThan(3)
 })
 
 test('silence and non-finite samples cannot produce fabricated comparison levels', () => {
   for (const sample of [0, NaN, Infinity]) {
-    expect(() => matchComparisonLevels([new Float32Array([sample])], [new Float32Array([0.2])])).toThrow('comparison-silent')
+    expect(() => matchComparisonLevels([new Float32Array([sample])], [new Float32Array([0.2])], 48000)).toThrow('comparison-silent')
   }
 })
 
-test('unsure preserves preference and search width and cannot starve other axes', () => {
-  startTest()
-  const initial = structuredClone(useTestStore.getState().axisStates)
-  for (let i = 0; i < 16; i++) useTestStore.getState().processResponse('unsure')
-  const state = useTestStore.getState()
-  expect(state.axisStates).toEqual(initial)
-  expect(state.testResult!.completedRounds).toBe(16)
-  expect(state.testResult!.earlyStop).toBe(false)
-  for (const axis of ['bass', 'warmth', 'vocal', 'brightness']) expect(state.responses.filter(r => r.axis === axis)).toHaveLength(4)
+test('unsure answers leave the device correction exactly as it was', () => {
+  for (const profile of getAllDevices()) {
+    if (!['sony-wh-1000xm6', 'apple-airpods-pro-3'].includes(profile.id)) continue
+    startTest()
+    useTestStore.getState().setSelectedDevice(profile)
+    const { search } = useTestStore.getState()
+    for (let i = 0; i < 12; i++) useTestStore.getState().processResponse('unsure')
+    const state = useTestStore.getState()
+    expect(state.search).toBe(search)
+    expect(state.testResult).toMatchObject({ completedRounds: 12, earlyStop: false, finalEQ: profile.baseEQ })
+    expect(state.testResult!.personalizationDelta.every(band => band.gain === 0)).toBe(true)
+  }
 })
 
 test('new results retain independent base and final EQ snapshots and segment evidence', () => {
   startTest()
   useTestStore.getState().setManualMode(true)
   useTestStore.getState().setSelectedSegment({ start: 12, duration: 10 })
-  for (let i = 0; i < 16; i++) useTestStore.getState().processResponse('similar')
+  for (let i = 0; i < 12; i++) useTestStore.getState().processResponse('similar')
   const state = useTestStore.getState(), result = state.testResult!
-  expect(result).toMatchObject({ schemaVersion: 2, algorithmVersion: 'preference-grid-v3', deviceVersion: 'test-v1' })
+  expect(result).toMatchObject({ schemaVersion: 2, algorithmVersion: 'curve-v1', deviceVersion: 'test-v1' })
   expect(result).not.toHaveProperty('confidence')
   expect(result.responses[0]).toMatchObject({ segmentStart: 12, segmentDuration: 10 })
+  const finalEQ = structuredClone(result.finalEQ)
   state.selectedDevice!.baseEQ[0].gain = 9
   expect(result.baseEQSnapshot![0].gain).toBe(0)
-  expect(result.finalEQ![0].gain).toBe(0)
+  expect(result.finalEQ).toEqual(finalEQ)
 })
 
 for (const polarity of [1, -1]) {
@@ -74,96 +95,41 @@ for (const polarity of [1, -1]) {
   })
 }
 
-// Deterministic software oracle only: documents reachable range, not human accuracy.
-for (const direction of [-1, 1]) {
-  test(`16-round search reaches extreme preferences beyond the old range limit (${direction})`, () => {
-    startTest()
-    for (let i = 0; i < 16; i++) {
-      const state = useTestStore.getState()
-      const { aGain, bGain } = state.getCurrentABGains()
-      state.processResponse(direction * aGain > direction * bGain ? 'A' : 'B')
-    }
-    const result = useTestStore.getState().testResult!
-    for (const band of result.personalizationDelta) expect(band.gain * direction).toBeGreaterThan(8)
-    expect(result.earlyStop).toBe(false)
-  })
-}
-
-test('records deterministic preference and preset saturation diagnostics', async ({}, testInfo) => {
-  const simulation = []
-  for (const target of [-10, -6, -3, 0, 3, 6, 10]) {
-    startTest()
-    for (let i = 0; i < 16 && !useTestStore.getState().isTestComplete; i++) {
-      const state = useTestStore.getState(), { aGain, bGain } = state.getCurrentABGains()
-      const aDistance = Math.abs(aGain - target), bDistance = Math.abs(bGain - target)
-      state.processResponse(Math.abs(aDistance - bDistance) < 1e-6 ? 'similar' : aDistance < bDistance ? 'A' : 'B')
-    }
-    const gain = useTestStore.getState().testResult!.personalizationDelta[0].gain
-    expect(Number.isFinite(gain)).toBe(true)
-    expect(Math.abs(gain)).toBeLessThanOrEqual(10)
-    simulation.push({ target, gain, absoluteError: Math.abs(target - gain) })
-  }
-  let saturatedComparisons = 0
-  const axisBands = [[0, 1], [2, 3], [4, 5], [6, 7, 8, 9]]
-  for (const profile of getAllDevices()) for (const indices of axisBands) {
-    if (indices.some(i => Math.abs(profile.baseEQ[i].gain - 5) > 10 || Math.abs(profile.baseEQ[i].gain + 5) > 10)) saturatedComparisons++
-  }
-  const reportPath = testInfo.outputPath('eq-diagnostics.json')
-  await writeFile(reportPath, JSON.stringify({
-    assumption: 'Noiseless nearest-gain software oracle on a flat device; not human listening accuracy.',
-    simulation, meanAbsoluteError: simulation.reduce((sum, s) => sum + s.absoluteError, 0) / simulation.length,
-    legacyInitialComparisons: getAllDevices().length * 4, legacySaturatedComparisons: saturatedComparisons,
-  }, null, 2))
-  await testInfo.attach('eq-diagnostics', { contentType: 'application/json', path: reportPath })
-})
-
-test('all device candidates keep the same axis delta without per-band saturation', () => {
-  const axes = ['bass', 'warmth', 'vocal', 'brightness'] as const
-  const axisBands = [[0, 1], [2, 3], [4, 5], [6, 7, 8, 9]]
-  for (const profile of getAllDevices()) for (const [a, axis] of axes.entries()) {
-    const range = getAxisGainRange(profile.baseEQ, axis)
-    expect(range.min).toBeLessThanOrEqual(0)
-    expect(range.max).toBeGreaterThanOrEqual(0)
-    useTestStore.getState().resetTest()
-    useTestStore.getState().setSelectedDevice(profile)
-    useTestStore.setState({ currentStep: 'test', currentAxis: axis })
-    const { aGain, bGain } = useTestStore.getState().getCurrentABGains()
-    for (const gain of [aGain, bGain]) {
-      const delta = device().baseEQ.map((band, i) => ({ ...band, gain: axisBands[a].includes(i) ? gain : 0 }))
-      const final = combineEQ(profile.baseEQ, delta)
-      for (const i of axisBands[a]) expect(final[i].gain - profile.baseEQ[i].gain, profile.id).toBeCloseTo(gain, 8)
-    }
-  }
-})
-
-test('an axis with no feasible adjustment never fabricates preference evidence', () => {
-  startTest()
-  const profile = device()
-  profile.baseEQ[0].gain = 10
-  profile.baseEQ[1].gain = -10
-  useTestStore.getState().setSelectedDevice(profile)
-  useTestStore.getState().processResponse('A')
-  expect(useTestStore.getState().responses[0].choice).toBe('unsure')
-  expect(useTestStore.getState().axisStates.bass).toMatchObject({ gain: 0, bayesStd: 5 })
-})
-
-test('bounded candidates preserve a neutral preference across all device presets', () => {
-  for (const profile of getAllDevices()) {
+test('answers move the final EQ towards the preferred sound', () => {
+  const profile = getAllDevices().find(d => d.id === 'sony-wh-1000xm6')! // 16 kHz is already near -10 dB
+  for (const direction of [-1, 1]) {
     startTest()
     useTestStore.getState().setSelectedDevice(profile)
-    for (let i = 0; i < 16 && !useTestStore.getState().isTestComplete; i++) {
-      const state = useTestStore.getState(), { aGain, bGain } = state.getCurrentABGains()
-      const distance = Math.abs(aGain) - Math.abs(bGain)
-      state.processResponse(Math.abs(distance) < 1e-9 ? 'similar' : distance < 0 ? 'A' : 'B')
+    useTestStore.setState({ searchSeed: 7 })
+    const bass = (curve: number[]) => (curve[0] + curve[1]) / 2 - curve.slice(2, 8).reduce((sum, gain) => sum + gain, 0) / 6
+    for (let i = 0; i < 12; i++) {
+      const { pair, processResponse } = useTestStore.getState()
+      processResponse(direction * (bass(pair!.A) - bass(pair!.B)) > 0 ? 'A' : 'B')
     }
-    expect(useTestStore.getState().testResult!.personalizationDelta.every(band => Math.abs(band.gain) < 1e-9), profile.id).toBe(true)
+    const { finalEQ, baseEQSnapshot } = useTestStore.getState().testResult!
+    const change = bass(finalEQ!.map(b => b.gain)) - bass(baseEQSnapshot!.map(b => b.gain))
+    expect(change * direction).toBeGreaterThan(2)
+    expect(finalEQ!.every(b => Math.abs(b.gain) <= 10)).toBe(true)
   }
+})
+
+test('a device that is not in the list can be tested from scratch', () => {
+  useTestStore.getState().resetTest()
+  useTestStore.getState().setSelectedDevice(createCustomDevice(`  ${'긴 이름'.repeat(40)}  `))
+  useTestStore.setState({ currentStep: 'test' })
+  finishSearch()
+  const result = useTestStore.getState().testResult!
+  expect(result.deviceId).toBe('custom')
+  expect(result.deviceName!.length).toBeLessThanOrEqual(60)
+  expect(result.baseEQSnapshot!.every(b => b.gain === 0)).toBe(true)
+  expect(validBands(result.finalEQ)).toBe(true)
+  expect(validBands(result.personalizationDelta)).toBe(true)
 })
 
 function finishSearch() {
   while (useTestStore.getState().currentStep === 'test') {
-    const state = useTestStore.getState(), { aGain, bGain } = state.getCurrentABGains()
-    state.processResponse(aGain > bGain ? 'A' : 'B')
+    const { pair, processResponse } = useTestStore.getState()
+    processResponse(pair!.A[0] > pair!.B[0] ? 'A' : 'B')
   }
 }
 
@@ -198,16 +164,16 @@ test('undo restores the exact evidence, candidates and segment even from final r
     { start: 5, duration: 10, energy: 1, label: 'first', axisScores: { bass: 1, warmth: 1, vocal: 1, brightness: 1 } },
     { start: 25, duration: 10, energy: 1, label: 'second', axisScores: { bass: 1, warmth: 1, vocal: 1, brightness: 1 } },
   ])
-  for (let round = 1; round <= 16; round++) {
-    const before = useTestStore.getState(), pair = before.getCurrentABGains(), segment = before.getCurrentSegment()
+  for (let round = 1; round <= 12; round++) {
+    const before = useTestStore.getState(), pair = before.pair, segment = before.getCurrentSegment()
     before.processResponse('B')
     useTestStore.getState().undoLastResponse()
     const restored = useTestStore.getState()
-    expect(restored.axisStates).toEqual(before.axisStates)
+    expect(restored.search).toEqual(before.search)
     expect(restored.responses).toEqual(before.responses)
     expect(restored.currentRound).toBe(before.currentRound)
     expect(restored.currentAxis).toBe(before.currentAxis)
-    expect(restored.getCurrentABGains()).toEqual(pair)
+    expect(restored.pair).toEqual(pair)
     expect(restored.getCurrentSegment()).toEqual(segment)
     expect(restored.testResult).toBeNull()
     restored.processResponse('A')
@@ -215,35 +181,19 @@ test('undo restores the exact evidence, candidates and segment even from final r
   expect(useTestStore.getState().currentStep).toBe('review')
 })
 
-test('additional comparisons preserve evidence, stop at 32 and reset back to 16', () => {
+test('additional comparisons preserve evidence, stop at 28 and reset back to 12', () => {
   startTest()
-  for (const budget of [16, 24, 32]) {
+  for (const budget of [12, 20, 28]) {
     finishSearch()
     const before = useTestStore.getState()
     expect(before.responses).toHaveLength(budget)
     expect(before.testResult!.roundBudget).toBe(budget)
-    for (const axis of ['bass', 'warmth', 'vocal', 'brightness']) expect(before.responses.filter(r => r.axis === axis)).toHaveLength(budget / 4)
     before.extendTest()
-    expect(useTestStore.getState().axisStates).toBe(before.axisStates)
+    expect(useTestStore.getState().search).toBe(before.search)
     expect(useTestStore.getState().responses).toBe(before.responses)
-    expect(useTestStore.getState().currentStep).toBe(budget < 32 ? 'test' : 'review')
+    expect(useTestStore.getState().currentStep).toBe(budget < 28 ? 'test' : 'review')
   }
   useTestStore.getState().resetTestProgress()
-  expect(useTestStore.getState().roundBudget).toBe(16)
+  expect(useTestStore.getState().roundBudget).toBe(12)
   expect(useTestStore.getState().responses).toEqual([])
-})
-
-test('different preferences on four axes do not leak evidence into one another', () => {
-  startTest()
-  const targets = { bass: -8, warmth: -2, vocal: 3, brightness: 7 }
-  for (let i = 0; i < 16; i++) {
-    const state = useTestStore.getState(), { aGain, bGain } = state.getCurrentABGains()
-    const target = targets[state.currentAxis], difference = Math.abs(aGain - target) - Math.abs(bGain - target)
-    const otherAxes = Object.entries(state.axisStates).filter(([axis]) => axis !== state.currentAxis)
-    state.processResponse(Math.abs(difference) < 1e-9 ? 'similar' : difference < 0 ? 'A' : 'B')
-    for (const [axis, before] of otherAxes) expect(useTestStore.getState().axisStates[axis as keyof typeof targets]).toBe(before)
-  }
-  for (const axis of Object.keys(targets) as Array<keyof typeof targets>) {
-    expect(Math.abs(useTestStore.getState().axisStates[axis].gain - targets[axis])).toBeLessThanOrEqual(1)
-  }
 })

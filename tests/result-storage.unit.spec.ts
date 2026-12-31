@@ -22,7 +22,7 @@ test.beforeEach(() => {
   useTestStore.getState().setManualMode(true)
   useTestStore.getState().setSelectedSegment({ start: 0, duration: 3 })
   useTestStore.setState({ currentStep: 'test' })
-  for (let i = 0; i < 16; i++) useTestStore.getState().processResponse('similar')
+  for (let i = 0; i < 12; i++) useTestStore.getState().processResponse('similar')
 })
 
 test.afterEach(() => {

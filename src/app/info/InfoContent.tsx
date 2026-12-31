@@ -96,7 +96,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: '자주 묻는 것들',
         q1: '무료로 쓸 수 있나요?', a1: '네, 기기 선택부터 테스트, 결과 확인, JSON 다운로드까지 전부 무료입니다. 회원가입도 없습니다.',
-        q2: '어떤 기기를 지원하나요?', a2: 'AutoEq 데이터베이스 기반으로 Sony, Sennheiser, Apple AirPods, Samsung Galaxy Buds 등 180여 종이 있습니다. 이 중 약 100종은 측정 기반 보정값이 있고, 나머지는 0 dB에서 시작하며 화면에 표시됩니다. 기기 선택 화면에서 검색해서 확인해보세요.',
+        q2: '어떤 기기를 지원하나요?', a2: 'AutoEq 데이터베이스 기반으로 Sony, Sennheiser, Apple AirPods, Samsung Galaxy Buds 등 180여 종이 있습니다. 이 중 약 100종은 측정 기반 보정값이 있고, 나머지와 목록에 없는 기기도 처음부터 귀로 맞출 수 있습니다. 기기 선택 화면에서 검색해서 확인해보세요.',
         q3: 'EQ를 적용하면 음질이 나빠지나요?', a3: '±6dB 정도의 조절은 음질 저하 없이 적용됩니다. 다만 10dB 이상 올리는 건 드라이버에 부담이 가거나 왜곡이 생길 수 있어 권장하지 않습니다. EQ FreeSet 결과는 ±10dB 이내로 제한됩니다.',
         q4: '내 이어폰이 목록에 없어요', a4: '개발자와 소통 페이지로 요청 주시면 AutoEq에 측정값이 있는 기기는 추가해 드리겠습니다.',
         q5: '테스트 결과가 마음에 안 들면?', a5: '언제든 다시 할 수 있습니다. 귀가 피로할 때나 볼륨이 너무 낮거나 높을 때 결과가 달라지기도 합니다. 조용한 환경에서 적당한 볼륨으로 하는 게 가장 일관된 결과를 줍니다.',
@@ -157,7 +157,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: 'Frequently Asked Questions',
         q1: 'Is it free to use?', a1: 'Yes, everything — from device selection to testing, viewing results, and downloading JSON — is completely free. No account required.',
-        q2: 'Which devices are supported?', a2: 'Based on the AutoEq database, there are about 180 devices including Sony, Sennheiser, Apple AirPods, and Samsung Galaxy Buds. About 100 of them have measurement-based corrections; the rest start from 0 dB and are marked as such. Search the device selection screen to check.',
+        q2: 'Which devices are supported?', a2: 'Based on the AutoEq database, there are about 180 devices including Sony, Sennheiser, Apple AirPods, and Samsung Galaxy Buds. About 100 of them have measurement-based corrections; the rest, and models not listed, can be tuned from scratch by ear. Search the device selection screen to check.',
         q3: 'Does applying EQ reduce audio quality?', a3: 'Adjustments of around ±6dB can be applied without audible quality loss. However, boosting by more than 10dB can strain the driver or introduce distortion, so it\'s not recommended. EQ FreeSet results are capped at ±10dB.',
         q4: 'My earphones aren\'t in the list', a4: 'Send a request through the Contact page. If your device has measurement data in AutoEq, I\'ll add it.',
         q5: 'What if I\'m not satisfied with the results?', a5: 'You can redo the test anytime. Results can vary if you\'re tired or the volume is too low or high. A quiet environment with a comfortable volume gives the most consistent results.',
@@ -218,7 +218,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: '常见问题',
         q1: '可以免费使用吗？', a1: '是的，从设备选择到测试、查看结果、下载JSON，全部免费，无需注册账号。',
-        q2: '支持哪些设备？', a2: '基于AutoEq数据库，包含Sony、Sennheiser、Apple AirPods、Samsung Galaxy Buds等180余种设备。其中约100种具有基于测量的校正值，其余从0 dB开始，并会在界面上标明。在设备选择界面搜索确认。',
+        q2: '支持哪些设备？', a2: '基于AutoEq数据库，包含Sony、Sennheiser、Apple AirPods、Samsung Galaxy Buds等180余种设备。其中约100种具有基于测量的校正值，其余设备和列表外的设备也可以从头用耳朵调整。在设备选择界面搜索确认。',
         q3: '应用EQ会降低音质吗？', a3: '±6dB左右的调整不会造成音质损失。但提升超过10dB可能会给驱动单元带来负担或产生失真，不建议这样做。EQ FreeSet的结果限制在±10dB以内。',
         q4: '我的耳机不在列表中', a4: '请通过联系页面发送请求。如果您的设备在AutoEq中有测量数据，我会将其添加。',
         q5: '对测试结果不满意怎么办？', a5: '随时可以重新测试。在疲劳或音量过低/过高时结果可能有所不同。在安静环境中以适当音量进行测试能获得最稳定的结果。',
@@ -279,7 +279,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: 'よくある質問',
         q1: '無料で使えますか？', a1: 'はい、デバイス選択からテスト、結果確認、JSONダウンロードまですべて無料です。会員登録も不要です。',
-        q2: 'どのデバイスに対応していますか？', a2: 'AutoEqデータベースに基づき、Sony、Sennheiser、Apple AirPods、Samsung Galaxy Budsなど約180機種があります。そのうち約100機種には測定に基づく補正値があり、残りは0 dBから始まり、画面に表示されます。デバイス選択画面で検索して確認してください。',
+        q2: 'どのデバイスに対応していますか？', a2: 'AutoEqデータベースに基づき、Sony、Sennheiser、Apple AirPods、Samsung Galaxy Budsなど約180機種があります。そのうち約100機種には測定に基づく補正値があり、残りの機種やリストにない機器も最初から耳で調整できます。デバイス選択画面で検索して確認してください。',
         q3: 'EQを適用すると音質が下がりますか？', a3: '±6dB程度の調整は音質低下なく適用できます。ただし10dB以上のブーストはドライバーに負担がかかったり歪みが生じる可能性があるため推奨しません。EQ FreeSetの結果は±10dB以内に制限されています。',
         q4: '自分のイヤホンがリストにない', a4: 'お問い合わせページからリクエストをいただければ、AutoEqに測定値があるデバイスは追加します。',
         q5: 'テスト結果が気に入らない場合は？', a5: 'いつでも再テストできます。疲れているときや音量が低すぎたり高すぎたりすると結果が変わることもあります。静かな環境で適切な音量で行うと最も安定した結果が得られます。',

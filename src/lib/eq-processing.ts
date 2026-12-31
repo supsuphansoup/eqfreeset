@@ -8,15 +8,6 @@ export const AXIS_FREQUENCIES: Record<TestAxis, number[]> = {
   bass: [32, 64], warmth: [125, 250], vocal: [500, 1000], brightness: [2000, 4000, 8000, 16000],
 }
 
-// A single axis delta must fit every affected band before per-band clamping.
-export function getAxisGainRange(base: EQBand[], axis: TestAxis) {
-  const affected = base.filter(band => AXIS_FREQUENCIES[axis].includes(band.frequency))
-  return {
-    min: Math.max(-10, ...affected.map(band => -10 - band.gain)),
-    max: Math.min(10, ...affected.map(band => 10 - band.gain)),
-  }
-}
-
 export function combineEQ(base: EQBand[], delta: EQBand[]): EQBand[] {
   return base.map(band => ({
     ...band,

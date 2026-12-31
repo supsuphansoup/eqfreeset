@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { useTestStore, EQBand, TestResult, BAYESIAN_TOTAL_ROUNDS } from '@/lib/audio-store'
+import { useTestStore, EQBand, TestResult } from '@/lib/audio-store'
 import { combineEQ, EQ_Q, getPreampDb } from '@/lib/eq-processing'
 import { decodeSharedEQ, encodeSharedEQ, validBands } from '@/lib/result-share'
 import { experienceCopy } from '@/lib/experience-copy'
@@ -196,8 +196,9 @@ function ResultPageContent() {
     return `${r.insightPrefix}${strong.map(res => res.description).join(', ')}${r.insightSuffix}`
   }
 
+  // 한 음역씩 비교하던 과거 기록은 음역별로, 전체 곡선을 비교한 기록은 한꺼번에 판단한다
   const axisUndetermined = (axis: string) => displayedResult?.schemaVersion === 2 &&
-    !displayedResult.responses.some(response => response.axis === axis && response.choice !== 'unsure')
+    !displayedResult.responses.some(response => (response.aCurve || response.axis === axis) && response.choice !== 'unsure')
 
   const handleDownloadEQ = () => {
     if (!optimalEQ) return
@@ -334,7 +335,7 @@ function ResultPageContent() {
           <div className="flex items-center gap-2 flex-wrap">
             {displayedResult?.completedRounds != null && (
               <Badge variant="secondary" className="text-xs">
-                {displayedResult.completedRounds}/{displayedResult.roundBudget ?? BAYESIAN_TOTAL_ROUNDS} {r.rounds}
+                {displayedResult.completedRounds}/{displayedResult.roundBudget ?? 16} {r.rounds}
               </Badge>
             )}
             {displayedResult?.earlyStop && (

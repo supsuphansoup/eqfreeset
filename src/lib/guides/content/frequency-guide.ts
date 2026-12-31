@@ -68,7 +68,7 @@ const content: GuideContent = {
       {
         heading: '5. EQ FreeSet의 네 가지 축과의 관계',
         blocks: [
-          { type: 'p', text: 'EQ FreeSet 테스트의 네 가지 비교 항목은 위의 대역을 사람이 이해하기 쉬운 특성으로 묶은 것입니다. 10밴드 기준으로 저음은 32Hz와 64Hz(초저음~저음), 따뜻함은 125Hz와 250Hz(저음 위쪽~중저음), 보컬은 500Hz와 1kHz(중음), 밝기는 2kHz부터 16kHz까지(중고음~초고음)를 함께 움직입니다. 그래서 테스트에서 어떤 항목을 선호했는지를 보면 내 취향이 어느 대역에 있는지도 함께 알 수 있습니다.' },
+          { type: 'p', text: 'EQ FreeSet은 결과를 네 가지 항목으로 요약하는데, 위의 대역을 이해하기 쉬운 특성으로 묶은 것입니다. 10밴드 기준으로 저음은 32Hz와 64Hz(초저음~저음), 따뜻함은 125Hz와 250Hz(저음 위쪽~중저음), 보컬은 500Hz와 1kHz(중음), 밝기는 2kHz부터 16kHz까지(중고음~초고음)에 해당합니다. 테스트는 이 대역들을 한꺼번에 조금씩 바꿔 비교하고, 결과의 네 항목을 보면 내 취향이 어느 대역에 있는지도 함께 알 수 있습니다.' },
         ],
       },
     ],
@@ -140,7 +140,7 @@ const content: GuideContent = {
       {
         heading: '5. How This Maps to EQ FreeSet’s Four Axes',
         blocks: [
-          { type: 'p', text: 'The four comparisons in the EQ FreeSet test group these bands into traits that are easy to recognize. On the 10-band EQ, bass moves 32 Hz and 64 Hz (sub-bass to bass), warmth moves 125 Hz and 250 Hz (upper bass to low mids), vocal moves 500 Hz and 1 kHz (mids), and brightness moves 2 kHz through 16 kHz (upper mids to air). So the options you preferred in the test also reveal which bands your taste leans toward.' },
+          { type: 'p', text: 'EQ FreeSet sums up your result in four traits that group these bands. On the 10-band EQ, bass covers 32 Hz and 64 Hz (sub-bass to bass), warmth covers 125 Hz and 250 Hz (upper bass to low mids), vocal covers 500 Hz and 1 kHz (mids), and brightness covers 2 kHz through 16 kHz (upper mids to air). The test changes several of these bands at once, and the four traits in your result show which bands your taste leans toward.' },
         ],
       },
     ],
@@ -212,7 +212,7 @@ const content: GuideContent = {
       {
         heading: '5. 与EQ FreeSet四个维度的关系',
         blocks: [
-          { type: 'p', text: 'EQ FreeSet测试的四个对比项目，是把上述频段归纳成易于理解的特性。以10段EQ为准，低音调整32Hz和64Hz（超低频~低频），温暖感调整125Hz和250Hz（低频上部~中低频），人声调整500Hz和1kHz（中频），明亮度调整2kHz至16kHz（中高频~极高频）。因此从测试中偏好的选项，也能看出自己的喜好偏向哪些频段。' },
+          { type: 'p', text: 'EQ FreeSet用四个项目概括结果，把上述频段归纳成易于理解的特性。以10段EQ为准，低音对应32Hz和64Hz（超低频~低频），温暖感对应125Hz和250Hz（低频上部~中低频），人声对应500Hz和1kHz（中频），明亮度对应2kHz至16kHz（中高频~极高频）。测试会同时微调多个频段进行比较，从结果的四个项目可以看出自己的喜好偏向哪些频段。' },
         ],
       },
     ],
@@ -284,7 +284,7 @@ const content: GuideContent = {
       {
         heading: '5. EQ FreeSetの4つの軸との関係',
         blocks: [
-          { type: 'p', text: 'EQ FreeSetテストの4つの比較項目は、上の帯域をわかりやすい特性にまとめたものです。10バンド基準で、低音は32Hzと64Hz（超低域〜低域）、温かみは125Hzと250Hz（低域上部〜中低域）、ボーカルは500Hzと1kHz（中域）、明るさは2kHzから16kHz（中高域〜超高域）をまとめて動かします。そのため、テストでどの選択肢を好んだかを見れば、自分の好みがどの帯域にあるかもわかります。' },
+          { type: 'p', text: 'EQ FreeSetは結果を4つの項目で要約します。上の帯域をわかりやすい特性にまとめたものです。10バンド基準で、低音は32Hzと64Hz（超低域〜低域）、温かみは125Hzと250Hz（低域上部〜中低域）、ボーカルは500Hzと1kHz（中域）、明るさは2kHzから16kHz（中高域〜超高域）にあたります。テストではこれらの帯域を同時に少しずつ変えて比較し、結果の4項目を見れば、自分の好みがどの帯域にあるかもわかります。' },
         ],
       },
     ],

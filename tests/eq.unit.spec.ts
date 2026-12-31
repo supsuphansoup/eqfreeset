@@ -51,27 +51,23 @@ test('shared settings reject broken, oversized and invalid payloads', () => {
   }
 })
 
-for (const flipped of [false, true]) {
-  test(`A/B mapping respects the randomized direction (${flipped})`, () => {
-    useTestStore.getState().resetTest()
-    useTestStore.getState().setSelectedDevice(getAllDevices()[0])
-    useTestStore.setState({ currentStep: 'test', comparisonFlipped: flipped })
-    const { aGain, bGain } = useTestStore.getState().getCurrentABGains()
-    expect(flipped ? aGain > bGain : aGain < bGain).toBe(true)
-    useTestStore.getState().processResponse(flipped ? 'A' : 'B')
-    expect(useTestStore.getState().axisStates.bass.gain).toBeGreaterThan(0)
-    expect(useTestStore.getState().responses[0].choice).toBe(flipped ? 'A' : 'B')
-    expect(useTestStore.getState().responses[0]).toMatchObject({ aGain, bGain })
-  })
-}
-
-test('requires final review after 16 rounds and ignores more search answers', () => {
+test('each response records the exact pair that was played', () => {
   useTestStore.getState().resetTest()
   useTestStore.getState().setSelectedDevice(getAllDevices()[0])
   useTestStore.setState({ currentStep: 'test' })
-  for (let i = 0; i < 16; i++) useTestStore.getState().processResponse('similar')
+  const { pair, currentAxis } = useTestStore.getState()
+  useTestStore.getState().processResponse('B')
+  expect(useTestStore.getState().responses[0]).toMatchObject({ round: 1, choice: 'B', axis: currentAxis, aCurve: pair!.A, bCurve: pair!.B })
+  expect(useTestStore.getState().pair).not.toEqual(pair)
+})
+
+test('requires final review after 12 rounds and ignores more search answers', () => {
+  useTestStore.getState().resetTest()
+  useTestStore.getState().setSelectedDevice(getAllDevices()[0])
+  useTestStore.setState({ currentStep: 'test' })
+  for (let i = 0; i < 12; i++) useTestStore.getState().processResponse('similar')
   const result = useTestStore.getState().testResult!
-  expect(result.completedRounds).toBe(16)
+  expect(result.completedRounds).toBe(12)
   expect(useTestStore.getState().currentStep).toBe('review')
   expect(useTestStore.getState().isTestComplete).toBe(false)
   useTestStore.getState().processResponse('B')

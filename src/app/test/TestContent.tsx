@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Input } from '@/components/ui/input'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
-import { useTestStore, useAudioStore, MAX_TEST_ROUNDS } from '@/lib/audio-store'
+import { useTestStore, useAudioStore, createCustomDevice, MAX_TEST_ROUNDS } from '@/lib/audio-store'
 import { searchDevices, findDeviceByName, findDeviceById } from '@/lib/device-db'
 import { track } from '@/lib/analytics'
 import { useLanguage } from '@/lib/language-context'
@@ -87,7 +87,11 @@ export default function TestContent() {
     if (currentStep === 'result' && useTestStore.getState().currentStep === 'result') {
       if (testResult?.id && testResult.id !== trackedResultId) {
         trackedResultId = testResult.id
-        track('test_complete', { device_id: testResult.deviceId })
+        track('test_complete', {
+          device_id: testResult.deviceId, rounds: testResult.completedRounds,
+          correction: useTestStore.getState().selectedDevice?.unmeasured ? 'none' : 'measured',
+          final_choice: testResult.finalReview?.choice ?? 'unknown',
+        })
       }
       if (testResult?.id) {
         router.push(`/result?id=${testResult.id}`)
@@ -143,6 +147,9 @@ export default function TestContent() {
   const handleDeviceSelect = (idOrName: string) => {
     const device = findDeviceById(idOrName) || findDeviceByName(idOrName)
     if (device) { setSelectedDevice(device); setCurrentStep('audio') }
+  }
+  const handleUnlistedDevice = () => {
+    setSelectedDevice(createCustomDevice(searchTerm || c.unlistedName)); setCurrentStep('audio')
   }
   const handleAudioSelect = (type: 'sample' | 'upload') => {
     setSelectedAudioType(type); setCurrentStep('segment')
@@ -235,7 +242,6 @@ export default function TestContent() {
 
     const seg = getCurrentSegment()
     if (!seg) return
-    if (isPlaying) { pause(); await new Promise(r => setTimeout(r, 100)) }
     setPlayingOption(option)
     try {
       await playComparison(option, seg.start, seg.duration)
@@ -275,7 +281,7 @@ export default function TestContent() {
         return <li key={label} aria-current={i === stepIndex ? 'step' : undefined}><span className="test-step-marker">{i < stepIndex ? <CheckCircle className="h-3.5 w-3.5 pop-in" aria-hidden="true" /> : i + 1}</span><span>{currentStep === 'review' && i === 3 ? c.reviewStage : label}</span></li>
       })}
     </ol>
-    {selectedDevice && currentStep !== 'device' && <p className="test-content !py-3 text-xs text-muted-foreground">{c.selected}<span className="text-foreground font-medium ml-2">{selectedDevice.name}</span>{selectedDevice.unmeasured && ` · ${c.unmeasured}`}</p>}
+    {selectedDevice && currentStep !== 'device' && <p className="test-content !py-3 text-xs text-muted-foreground">{c.selected}<span className="text-foreground font-medium ml-2">{selectedDevice.name}</span>{` · ${selectedDevice.unmeasured ? c.unmeasured : c.measured}`}</p>}
     </>
   )
 
@@ -334,7 +340,7 @@ export default function TestContent() {
             ))}
           </Accordion>
         )}
-        <div className="info-box mt-6 flex flex-wrap items-center justify-between gap-2"><span>{c.noDevice}</span><Link href="/contact" className="text-primary py-2 font-medium">{c.requestDevice}</Link></div>
+        <div className="info-box mt-6 flex flex-wrap items-center justify-between gap-2"><span>{c.noDevice}</span><Button variant="outline" className="h-11" onClick={handleUnlistedDevice}>{c.startUnlisted}</Button><Link href="/contact" className="text-primary py-2 font-medium">{c.requestDevice}</Link></div>
       </main>
     </div>
   )
@@ -545,9 +551,9 @@ export default function TestContent() {
         <div className="mb-8">
           <p className="label-xs mb-2">{reviewing ? c.reviewStage : t.test.nowTesting}</p>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            {reviewing ? c.reviewTitle : axisInfo?.title ?? currentAxis}
+            {reviewing ? c.reviewTitle : c.compareTitle}
           </h1>
-          <p className="text-sm text-muted-foreground mt-1">{reviewing ? c.reviewDesc : axisInfo?.sub}</p>
+          <p className="text-sm text-muted-foreground mt-1">{reviewing ? c.reviewDesc : `${c.mainDifference}: ${axisInfo?.title} (${axisInfo?.sub})`}</p>
           <p className="text-xs text-muted-foreground/60 mt-2">{t.test.listenBoth}</p>
         </div>
 
@@ -701,7 +707,7 @@ export default function TestContent() {
             <DialogHeader>
               <DialogTitle>{axisInfo?.title} {t.test.guideTitle}</DialogTitle>
             </DialogHeader>
-            <p className="text-sm leading-relaxed text-muted-foreground">{axisInfo?.help}</p>
+            <p className="text-sm leading-relaxed text-muted-foreground">{axisInfo?.help} {c.wholeSound}</p>
           </DialogContent>
         </Dialog>}
       </main>
