@@ -18,7 +18,6 @@ type FeaturedDevice = { id: string; koName: string; form: DeviceForm }
 export const FEATURED_DEVICES: FeaturedDevice[] = [
   { id: 'apple-airpods-pro-2nd-gen', koName: '에어팟 프로 2', form: 'sealed' },
   { id: 'apple-airpods-4-anc', koName: '에어팟 4 (ANC)', form: 'open' },
-  { id: 'apple-airpods-4', koName: '에어팟 4', form: 'open' },
   { id: 'apple-airpods-max', koName: '에어팟 맥스', form: 'headphones' },
   { id: 'samsung-galaxy-buds3-pro', koName: '갤럭시 버즈3 프로', form: 'sealed' },
   { id: 'samsung-galaxy-buds3', koName: '갤럭시 버즈3', form: 'open' },
@@ -134,7 +133,7 @@ const COPY: Record<LangCode, Copy> = {
     eqIntro: '타깃 커브에 가깝게 맞추는 기본 보정값입니다. 32Hz는 로우셸프, 16kHz는 하이셸프, 나머지는 Q 1.4 피킹 필터 기준입니다. 앱의 필터 방식이나 주파수가 다르면 가장 가까운 슬라이더에 비슷한 값을 넣으면 됩니다.',
     eqHead: ['주파수', '게인', '필터'],
     type: { lowshelf: '로우셸프', peaking: '피킹', highshelf: '하이셸프' },
-    preampNote: (p) => p < 0 ? `부스트가 있어 소리가 찢어지지 않도록 프리앰프(전체 음량)를 ${p} dB로 낮춰 주세요. 프리앰프를 지원하지 않는 앱이라면 기기 볼륨을 조금 높여 들으면 됩니다.` : '이 보정값은 부스트가 없어 프리앰프를 낮추지 않아도 됩니다.',
+    preampNote: (p) => p < 0 ? `부스트가 있어 소리가 찢어지지 않도록 프리앰프(전체 음량)를 ${p} dB로 낮춰 주세요. 프리앰프가 없는 앱이라면 모든 밴드를 같은 값만큼 함께 내려 가장 높은 밴드가 0 dB 근처에 오게 하세요. 줄어든 음량은 기기 볼륨으로 맞추면 됩니다.` : '이 보정값은 부스트가 없어 프리앰프를 낮추지 않아도 됩니다.',
     applyHeading: (name) => `3. ${name}에 EQ 넣는 방법`,
     formHeading: '4. 착용 방식에 따른 주의점',
     form: {
@@ -175,7 +174,7 @@ const COPY: Record<LangCode, Copy> = {
     eqIntro: 'A baseline correction toward the target curve. 32Hz is a low shelf, 16kHz a high shelf, and the rest are peaking filters with Q 1.4. If your app uses different filters or frequencies, enter similar values on the nearest sliders.',
     eqHead: ['Frequency', 'Gain', 'Filter'],
     type: { lowshelf: 'Low shelf', peaking: 'Peaking', highshelf: 'High shelf' },
-    preampNote: (p) => p < 0 ? `Because of the boosts, lower the preamp (overall level) to ${p} dB to avoid clipping. If the app has no preamp, simply raise the device volume a little.` : 'This correction has no boosts, so no preamp reduction is needed.',
+    preampNote: (p) => p < 0 ? `Because of the boosts, lower the preamp (overall level) to ${p} dB to avoid clipping. If the app has no preamp, lower every band by the same amount until the highest one sits near 0 dB, then make up the loudness with the device volume.` : 'This correction has no boosts, so no preamp reduction is needed.',
     applyHeading: (name) => `3. How to Apply EQ on the ${name}`,
     formHeading: '4. Fit Considerations',
     form: {
@@ -216,7 +215,7 @@ const COPY: Record<LangCode, Copy> = {
     eqIntro: '这是向目标曲线靠拢的基础校正值。32Hz为低架滤波，16kHz为高架滤波，其余为Q 1.4的峰值滤波。如果应用的滤波方式或频点不同，在最接近的滑块上填入相近的数值即可。',
     eqHead: ['频率', '增益', '滤波器'],
     type: { lowshelf: '低架', peaking: '峰值', highshelf: '高架' },
-    preampNote: (p) => p < 0 ? `由于有提升，请将前级增益（整体音量）降到 ${p} dB，以免削波失真。如果应用不支持前级增益，把设备音量稍微调高即可。` : '该校正值没有提升，无需降低前级增益。',
+    preampNote: (p) => p < 0 ? `由于有提升，请将前级增益（整体音量）降到 ${p} dB，以免削波失真。如果应用不支持前级增益，请将所有频段同时降低相同的量，使最高的频段接近0 dB，再用设备音量补足响度。` : '该校正值没有提升，无需降低前级增益。',
     applyHeading: (name) => `3. 在${name}上设置EQ的方法`,
     formHeading: '4. 佩戴方式的注意事项',
     form: {
@@ -257,7 +256,7 @@ const COPY: Record<LangCode, Copy> = {
     eqIntro: 'ターゲットカーブに近づけるための基本補正値です。32Hzはローシェルフ、16kHzはハイシェルフ、それ以外はQ 1.4のピーキングフィルター基準です。アプリのフィルター方式や周波数が違う場合は、最も近いスライダーに近い値を入れてください。',
     eqHead: ['周波数', 'ゲイン', 'フィルター'],
     type: { lowshelf: 'ローシェルフ', peaking: 'ピーキング', highshelf: 'ハイシェルフ' },
-    preampNote: (p) => p < 0 ? `ブーストがあるため、音割れを防ぐにはプリアンプ（全体音量）を ${p} dB に下げてください。プリアンプのないアプリなら、端末の音量を少し上げて聴けば大丈夫です。` : 'この補正値にはブーストがないため、プリアンプを下げる必要はありません。',
+    preampNote: (p) => p < 0 ? `ブーストがあるため、音割れを防ぐにはプリアンプ（全体音量）を ${p} dB に下げてください。プリアンプのないアプリでは、いちばん高いバンドが0 dB付近になるまで全バンドを同じ量だけ下げ、小さくなった分は端末の音量で補ってください。` : 'この補正値にはブーストがないため、プリアンプを下げる必要はありません。',
     applyHeading: (name) => `3. ${name}にEQを設定する方法`,
     formHeading: '4. 装着方式による注意点',
     form: {
@@ -422,6 +421,34 @@ const BRAND_APPLY: Record<string, Record<LangCode, string[]>> = {
   },
 }
 
+// 같은 브랜드라도 앱의 밴드 구성이 다른 기기는 앞의 두 항목(앱 소개·밴드 옮기는 법)을 바꿔 쓴다
+const DEVICE_APPLY: Record<string, Record<LangCode, string[]>> = {
+  'sony-wh-1000xm6': {
+    ko: [
+      'Sony Sound Connect 앱: WH-1000XM6는 사운드 설정의 이퀄라이저에서 10밴드를 조절할 수 있습니다. 헤드폰에 저장되어 모든 앱에 적용됩니다.',
+      '10밴드 그대로: 위 표의 값을 같은 주파수 슬라이더에 반올림해 넣으세요. 슬라이더 범위를 넘는 값은 끝까지만 옮기면 됩니다.',
+    ],
+    en: [
+      'Sony Sound Connect app: On the WH-1000XM6, the equalizer in the sound settings has 10 bands. It is stored on the headphones and applies to every app.',
+      'Same 10 bands: Round the values in the table and enter them on the matching sliders. If a value is beyond the slider range, stop at the limit.',
+    ],
+    zh: [
+      'Sony Sound Connect应用：WH-1000XM6可在声音设置的均衡器中调节10个频段。设置保存在耳机上，对所有应用生效。',
+      '10段直接对应：将上表数值取整后填入相同频率的滑块。超出滑块范围的数值调到极限即可。',
+    ],
+    ja: [
+      'Sony Sound Connectアプリ：WH-1000XM6では、サウンド設定のイコライザーで10バンドを調整できます。本体に保存され、すべてのアプリに適用されます。',
+      '10バンドをそのまま：上の表の値を四捨五入し、同じ周波数のスライダーに入れてください。スライダーの範囲を超える値は端まで動かせば十分です。',
+    ],
+  },
+}
+
+function getApplySteps(device: DeviceProfile, lang: LangCode) {
+  const brand = BRAND_APPLY[device.brand]?.[lang] ?? []
+  const own = DEVICE_APPLY[device.id]?.[lang]
+  return own ? [...own, ...brand.slice(own.length)] : brand
+}
+
 const formatGain = (gain: number) => `${gain > 0 ? '+' : ''}${gain.toFixed(1)} dB`
 const formatFreq = (f: number) => (f >= 1000 ? `${f / 1000}kHz` : `${f}Hz`)
 
@@ -470,7 +497,7 @@ export function buildDeviceArticle(id: string, lang: LangCode): GuideArticle | n
           { type: 'p', text: c.preampNote(preamp) },
         ],
       },
-      { heading: c.applyHeading(name), blocks: [{ type: 'list', items: BRAND_APPLY[device.brand]?.[lang] ?? [] }] },
+      { heading: c.applyHeading(name), blocks: [{ type: 'list', items: getApplySteps(device, lang) }] },
       { heading: c.formHeading, blocks: [{ type: 'list', items: c.form[featured.form] }] },
       { heading: c.limitsHeading, blocks: [{ type: 'list', items: c.limits }, { type: 'note', ...c.personalNote }] },
     ],

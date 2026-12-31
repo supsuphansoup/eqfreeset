@@ -39,7 +39,7 @@ test('unknown device ids do not build pages', () => {
   expect(buildDeviceContent('jbl-wave-beam')).toBeNull() // DB에는 있지만 페이지 대상이 아님
   // 이미 공개했다가 내린 주소는 목록으로 보낸다. 페이지가 다시 생기면 이동 규칙도 지워야 한다
   const moved = [...readFileSync('public/_redirects', 'utf8').matchAll(/^\/eq\/([^\s/]+)\/ \/eq\/ 302$/gm)].map((m) => m[1])
-  expect(moved).toEqual(['samsung-galaxy-buds4-pro'])
+  expect(moved).toEqual(['samsung-galaxy-buds4-pro', 'apple-airpods-4'])
   for (const id of moved) expect(buildDeviceContent(id), id).toBeNull()
 })
 
@@ -104,6 +104,16 @@ test('base EQ is centred on the target and never copied from another device', ()
     ['sony-linkbuds', 'sony-linkbuds-fit'],
     ['bose-quietcomfort-earbuds', 'bose-quietcomfort-earbuds-2024'],
   ]) expect(gains(a), a).not.toEqual(gains(b))
+})
+
+test('no correction comes from RTINGS, whose terms forbid reuse', () => {
+  const rows = readFileSync('DEVICE_SOURCES.md', 'utf8').match(/^\| `.*Rtings\/.*$/gm)!
+  expect(rows.length).toBe(31)
+  for (const row of rows) {
+    const device = findDeviceById(row.split('`')[1])!
+    expect(device.unmeasured, row).toBe(true)
+    expect(device.baseEQ.every((band) => band.gain === 0), row).toBe(true)
+  }
 })
 
 test('every device has a provenance row', () => {

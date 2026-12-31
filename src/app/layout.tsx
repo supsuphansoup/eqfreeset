@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
+import { AnalyticsConsent } from '@/components/analytics-consent'
 import { BottomNav } from '@/components/bottom-nav'
 import { BottomNavSpacer } from '@/components/bottom-nav-spacer'
 import { PWAInstall } from '@/components/pwa-install'
@@ -9,6 +10,8 @@ import { SiteFooter } from '@/components/site-footer'
 import { ThemeProvider } from '@/components/theme-provider'
 import { LanguageProvider } from '@/lib/language-context'
 import { cn } from "@/lib/utils";
+import { ADSENSE_CONFIG } from '@/lib/ad-config'
+import { SITE_URL } from '@/lib/site'
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' })
 
@@ -20,13 +23,13 @@ export const metadata: Metadata = {
   description: '이어폰과 헤드폰에 맞는 이퀄라이저 설정을 무료로 찾아보세요. A/B 블라인드 테스트로 내 귀에 맞는 EQ 값을 받고 JSON으로 바로 내려받을 수 있습니다.',
   keywords: [
     'EQ settings', 'equalizer', 'earphone EQ', 'headphone EQ', 'A/B test', 'audio optimization',
-    'sound tuning', 'AutoEQ', 'EQ FreeSet', 'free EQ', 'personalized EQ', 'hearing test',
+    'sound tuning', 'AutoEQ', 'EQ FreeSet', 'free EQ', 'personalized EQ',
     'EQ 설정', '이퀄라이저', '이어폰 EQ', '헤드폰 EQ', 'equalizer settings',
   ],
   authors: [{ name: 'EQ FreeSet' }],
   creator: 'EQ FreeSet',
   publisher: 'EQ FreeSet',
-  metadataBase: new URL('https://eqfreeset.pages.dev'),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: '/',
   },
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'EQ FreeSet — 듣고 고르는 내 맞춤 EQ',
     description: 'A/B 블라인드 테스트로 이어폰·헤드폰에 맞는 이퀄라이저 설정을 무료로 찾아보세요. 결과는 JSON으로 바로 내려받을 수 있습니다.',
-    url: 'https://eqfreeset.pages.dev',
+    url: SITE_URL,
     siteName: 'EQ FreeSet',
     images: [
       {
@@ -145,39 +148,16 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Google AdSense */}
-        <Script
-          id="google-adsense"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3853805636561789"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-0PPLGZP5EM"
-          strategy="afterInteractive"
-        />
-        <Script id="ga-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-0PPLGZP5EM');
-          `}
-        </Script>
-        {/* Microsoft Clarity */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(c,l,a,r,i,t,y){
-                  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-              })(window, document, "clarity", "script", "wjkoxkdhez");
-            `,
-          }}
-        />
+        {/* Google AdSense: 승인받기 전에는 불러오지 않는다 (소유 확인은 위 meta 태그와 ads.txt로 한다) */}
+        {ADSENSE_CONFIG.ENABLED && (
+          <Script
+            id="google-adsense"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CONFIG.CLIENT_ID}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
       </head>
       <body className={cn("min-h-screen bg-background font-sans antialiased transition-colors duration-300")}>
         <ThemeProvider>
@@ -189,6 +169,7 @@ export default function RootLayout({
               <BottomNavSpacer />
             </div>
             <BottomNav />
+            <AnalyticsConsent />
           </LanguageProvider>
         </ThemeProvider>
       </body>

@@ -4,6 +4,7 @@ import Link from '@/components/locale-link'
 import type { ReactNode } from 'react'
 import { ArticleJsonLd } from '@/components/json-ld'
 import { Button } from '@/components/ui/button'
+import { track } from '@/lib/analytics'
 import { useLanguage, type LangCode } from '@/lib/language-context'
 import { GUIDES, type GuideBlock, type GuideContent } from '@/lib/guides'
 
@@ -94,7 +95,17 @@ function Block({ block }: { block: GuideBlock }) {
   }
 }
 
-export function GuideArticleView({ slug, content, children }: { slug: string; content: GuideContent; children?: ReactNode }) {
+type Props = {
+  slug: string
+  content: GuideContent
+  /** 제목 바로 아래, 본문보다 먼저 보여줄 내용 */
+  lead?: ReactNode
+  children?: ReactNode
+  /** 하단 테스트 버튼에 미리 고를 기기 */
+  deviceId?: string
+}
+
+export function GuideArticleView({ slug, content, lead, children, deviceId }: Props) {
   const { lang } = useLanguage()
   const c = content[lang] ?? content.ko
   const ui = UI[lang] ?? UI.ko
@@ -110,6 +121,8 @@ export function GuideArticleView({ slug, content, children }: { slug: string; co
           <h1 className="text-3xl font-bold mb-2">{c.title}</h1>
           <p className="text-muted-foreground">{c.subtitle}</p>
         </header>
+
+        {lead}
 
         <p className="text-muted-foreground leading-relaxed mb-10">{c.intro}</p>
 
@@ -133,7 +146,16 @@ export function GuideArticleView({ slug, content, children }: { slug: string; co
           <h2 className="text-lg font-bold mb-2 text-foreground">{ui.ctaTitle}</h2>
           <p className="text-muted-foreground mb-4">{ui.ctaDesc}</p>
           <Button asChild className="btn-premium">
-            <Link href="/test">{ui.ctaBtn}</Link>
+            {deviceId ? (
+              <Link
+                href={`/test/?device=${deviceId}`}
+                onClick={() => track('device_cta_click', { device_id: deviceId, position: 'bottom' })}
+              >
+                {ui.ctaBtn}
+              </Link>
+            ) : (
+              <Link href="/test">{ui.ctaBtn}</Link>
+            )}
           </Button>
         </div>
       </section>

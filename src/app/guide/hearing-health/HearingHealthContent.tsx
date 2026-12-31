@@ -44,20 +44,20 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       dbScale: {
         heading: '2. 안전한 볼륨의 기준은?',
-        intro: '전문가들이 권장하는 안전한 소음 노출 기준은 85dB(데시벨) 이하입니다.',
+        intro: '미국 국립산업안전보건연구원(NIOSH)은 작업장 소음의 권고 한도를 하루 8시간 평균 85dB(A)로 둡니다. 3dB 커질 때마다 허용 시간은 절반으로 줄어듭니다.',
         rows: [
           { label: '소곤거리는 소리', value: '30dB (안전)' },
           { label: '일상적인 대화', value: '60dB (안전)' },
           { label: '시끄러운 식당, 진공청소기', value: '70~80dB (주의)' },
-          { label: '안전 기준선 (8시간 이상 노출 금지)', value: '85dB', highlight: 'bold' },
+          { label: 'NIOSH 권고 한도 (하루 8시간 기준)', value: '85dB', highlight: 'bold' },
           { label: '지하철 소음, 잔디깎이', value: '90~100dB (위험)', highlight: 'warn' },
           { label: '클럽, 록 콘서트, 최대 볼륨 이어폰', value: '105~110dB (매우 위험)', highlight: 'danger' },
         ],
-        footnote: '* 스마트폰 볼륨의 60~70% 수준이 보통 80~85dB 정도에 해당합니다.',
+        footnote: '* 수치는 대략적인 예시입니다. 같은 볼륨 단계라도 이어폰과 기기에 따라 실제 음압은 크게 다릅니다.',
       },
       rule6060: {
         heading: '3. 청력을 지키는 \'60 / 60 법칙\'',
-        intro: '청각 전문가들이 가장 기억하기 쉬운 규칙으로 추천하는 60/60 법칙입니다.',
+        intro: '기억하기 쉬워 널리 알려진 청취 습관입니다. 의학적 안전 기준은 아닙니다.',
         volume: {
           icon: '🔊',
           title: '볼륨은 최대 60% 이하로',
@@ -71,14 +71,14 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       anc: {
         heading: '4. 노이즈 캔슬링(ANC)과 청력 보호의 관계',
-        p1: '액티브 노이즈 캔슬링(ANC) 기능은 주변 소음을 상쇄해 주는 기술입니다. 이 기술은 청력 보호에 매우 큰 도움이 됩니다.',
+        p1: '액티브 노이즈 캔슬링(ANC) 기능은 주변 소음을 상쇄해 주는 기술입니다. 시끄러운 곳에서 볼륨을 덜 올리게 해 줍니다.',
         p2: '지하철이나 버스 같은 시끄러운 환경(보통 80~90dB)에서는 주변 소음을 뚫고 음악을 듣기 위해 무의식적으로 볼륨을 높이게 됩니다.',
-        p3: '노이즈 캔슬링 기능이 있는 이어폰을 사용하면, 낮은 볼륨으로도 음악을 선명하게 감상할 수 있어 청력 보호에 매우 효과적입니다.',
+        p3: '노이즈 캔슬링 기능이 있는 이어폰을 사용하면, 낮은 볼륨으로도 음악을 듣기 쉬워집니다. 다만 ANC 자체가 청력을 보호해 주는 것은 아니므로 볼륨을 함께 낮춰야 합니다.',
       },
       eq: {
-        heading: '5. EQ 튜닝을 통한 청력 보호 효과',
+        heading: '5. EQ로 볼륨을 덜 올리기',
         p1: '맞지 않는 이어폰으로 음악을 들을 때, 특정 대역(예: 보컬)이 잘 들리지 않으면 전체 볼륨을 올리게 됩니다. 이렇게 되면 이미 충분히 큰 다른 대역의 소리까지 과도하게 커져 귀에 무리를 줍니다.',
-        p2: 'EQ FreeSet을 통해 이어폰의 밸런스를 평탄하게 맞추면, 전체 볼륨을 낮춰도 모든 악기와 보컬의 소리가 선명하게 들리는 효과를 얻을 수 있으며, 이는 곧 청력 보호로 이어집니다.',
+        p2: 'EQ FreeSet을 통해 이어폰의 밸런스를 평탄하게 맞추면, 잘 안 들리던 대역 때문에 전체 볼륨을 올리는 일을 줄일 수 있습니다. EQ가 청력을 보호하거나 치료하는 것은 아니며, 실제로 볼륨을 낮춰야 도움이 됩니다.',
         ctaDesc: '볼륨을 낮춰도 선명한 나만의 EQ 찾기',
       },
     },
@@ -96,20 +96,20 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       dbScale: {
         heading: '2. What Is a Safe Volume Level?',
-        intro: 'Experts recommend keeping sound exposure below 85 dB.',
+        intro: 'The US National Institute for Occupational Safety and Health (NIOSH) recommends a workplace limit of 85 dBA averaged over 8 hours a day. Each 3 dB increase halves the allowable time.',
         rows: [
           { label: 'Whisper', value: '30 dB (safe)' },
           { label: 'Normal conversation', value: '60 dB (safe)' },
           { label: 'Loud restaurant, vacuum cleaner', value: '70–80 dB (caution)' },
-          { label: 'Safety threshold (no more than 8 hrs)', value: '85 dB', highlight: 'bold' },
+          { label: 'NIOSH recommended limit (8 hours a day)', value: '85 dB', highlight: 'bold' },
           { label: 'Subway noise, lawnmower', value: '90–100 dB (dangerous)', highlight: 'warn' },
           { label: 'Club, rock concert, max volume earphones', value: '105–110 dB (very dangerous)', highlight: 'danger' },
         ],
-        footnote: '* 60–70% of your smartphone\'s maximum volume typically corresponds to around 80–85 dB.',
+        footnote: '* These are rough examples. The actual level at the same volume step varies widely between earphones and devices.',
       },
       rule6060: {
         heading: '3. The 60/60 Rule for Hearing Protection',
-        intro: 'The 60/60 rule is the simplest guideline recommended by hearing specialists.',
+        intro: 'This is a widely known, easy-to-remember listening habit. It is not a medical safety standard.',
         volume: {
           icon: '🔊',
           title: 'Keep volume at or below 60%',
@@ -123,14 +123,14 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       anc: {
         heading: '4. How Active Noise Cancellation (ANC) Protects Your Hearing',
-        p1: 'Active Noise Cancellation (ANC) uses opposite sound waves to neutralize ambient noise. This technology significantly aids hearing protection.',
+        p1: 'Active Noise Cancellation (ANC) uses opposite sound waves to neutralize ambient noise. It makes you less likely to raise the volume in noisy places.',
         p2: 'In noisy environments like subways or buses (typically 80–90 dB), you unconsciously raise the volume to hear your music over the background noise.',
-        p3: 'Using earphones with ANC or good passive isolation (in-ear, foam tips) allows you to hear music clearly at lower volumes — a major benefit for your hearing health.',
+        p3: 'Using earphones with ANC or good passive isolation (in-ear, foam tips) makes it easier to hear music at lower volumes. ANC does not protect your hearing by itself, so lower the volume as well.',
       },
       eq: {
-        heading: '5. How EQ Tuning Protects Your Hearing',
+        heading: '5. Using EQ to Avoid Raising the Volume',
         p1: 'When certain frequencies (e.g., vocals) are hard to hear through an unbalanced earphone, you turn up the volume — pushing already-loud frequencies even higher, stressing your ears.',
-        p2: 'Flattening your earphone\'s response with EQ FreeSet means all frequencies come through at the right level. You can turn the volume down while still hearing every instrument and vocal clearly — directly protecting your hearing.',
+        p2: 'Flattening your earphone\'s response with EQ FreeSet means all frequencies come through at the right level. That gives you less reason to raise the overall volume. EQ does not protect or treat your hearing; it only helps if you actually listen at a lower volume.',
         ctaDesc: 'Find your personalized EQ for clear sound at lower volume',
       },
     },
@@ -142,30 +142,30 @@ const CONTENT: Record<LangCode, HearingData> = {
     ctaBtn: '寻找低音量也清晰的专属EQ',
     sections: {
       danger: {
-        heading: '1. 噪音性耳鸣为何如此危险？',
+        heading: '1. 噪声性听力损失为何危险？',
         p1: '据世界卫生组织(WHO)数据，全球约10亿年轻人因不安全的聆听习惯而面临听力损失风险。长时间通过耳机接触高分贝声音会损伤耳内的毛细胞。',
-        p2: '最可怕的是，一旦损伤的毛细胞在现代医学中无法再生。噪音性耳鸣是渐进性的，很多人意识到时已经太晚了。',
+        p2: '最可怕的是，一旦损伤的毛细胞在现代医学中无法再生。噪声性听力损失是渐进性的，很多人意识到时已经太晚了。',
       },
       dbScale: {
         heading: '2. 安全音量标准是什么？',
-        intro: '专家建议的安全噪音暴露标准是85分贝以下。',
+        intro: '美国国家职业安全卫生研究所（NIOSH）建议的工作场所限值为每天8小时平均85dB(A)。每增加3dB，允许时间减半。',
         rows: [
           { label: '耳语声', value: '30dB（安全）' },
           { label: '日常对话', value: '60dB（安全）' },
           { label: '嘈杂餐厅、吸尘器', value: '70~80dB（注意）' },
-          { label: '安全基准线（禁止超过8小时暴露）', value: '85dB', highlight: 'bold' },
+          { label: 'NIOSH建议限值（每天8小时）', value: '85dB', highlight: 'bold' },
           { label: '地铁噪音、割草机', value: '90~100dB（危险）', highlight: 'warn' },
           { label: '夜店、摇滚演唱会、最大音量耳机', value: '105~110dB（极其危险）', highlight: 'danger' },
         ],
-        footnote: '* 智能手机音量的60~70%左右通常对应80~85dB。',
+        footnote: '* 数值仅为大致示例。同样的音量档位，实际声压会因耳机和设备而有很大差异。',
       },
       rule6060: {
         heading: '3. 保护听力的"60/60法则"',
-        intro: '60/60法则是听力专家推荐的最易记住的规则。',
+        intro: '这是广为人知、容易记住的聆听习惯，并非医学安全标准。',
         volume: {
           icon: '🔊',
           title: '音量不超过最大值的60%',
-          desc: '不要超过播放设备最大音量的60%。建议启用音量限制或耳机安全功能，确保不超过85分贝。',
+          desc: '不要超过播放设备最大音量的60%。建议启用音量限制或耳机安全功能。',
         },
         time: {
           icon: '⏱️',
@@ -175,14 +175,14 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       anc: {
         heading: '4. 主动降噪(ANC)与听力保护的关系',
-        p1: '主动降噪(ANC)技术通过抵消周围噪音来保护听力，对听力保护非常有帮助。',
+        p1: '主动降噪(ANC)是抵消周围噪音的技术，可以减少在嘈杂环境中调高音量的需要。',
         p2: '在地铁或公交等嘈杂环境（通常80~90dB）中，为了听清音乐，人们会无意识地调高音量。',
-        p3: '使用具有降噪功能或高隔音性能（入耳式、泡沫耳套）的耳机，可以在较低音量下清晰聆听音乐，对听力保护非常有效。',
+        p3: '使用具有降噪功能或高隔音性能（入耳式、泡沫耳套）的耳机，可以更容易在较低音量下聆听音乐。但ANC本身并不保护听力，仍需同时调低音量。',
       },
       eq: {
-        heading: '5. EQ调音的听力保护效果',
+        heading: '5. 用EQ避免调高音量',
         p1: '使用不匹配的耳机听音乐时，某些频段（如人声）听不清就会调高整体音量，导致其他已经足够大的频段进一步放大，对耳朵造成负担。',
-        p2: '通过EQ FreeSet将耳机频响调平后，即使降低整体音量，所有乐器和人声也能清晰聆听，直接起到保护听力的效果。',
+        p2: '通过EQ FreeSet将耳机频响调平后，可以减少因某些频段听不清而调高整体音量的情况。EQ不能保护或治疗听力，只有实际降低音量才有帮助。',
         ctaDesc: '寻找低音量也清晰的专属EQ',
       },
     },
@@ -200,20 +200,20 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       dbScale: {
         heading: '2. 安全な音量の基準は？',
-        intro: '専門家が推奨する安全な騒音暴露基準は85dB（デシベル）以下です。',
+        intro: '米国国立労働安全衛生研究所（NIOSH）は、職場の騒音の推奨限度を1日8時間平均で85dB(A)としています。3dB上がるごとに許容時間は半分になります。',
         rows: [
           { label: 'ひそひそ声', value: '30dB（安全）' },
           { label: '日常会話', value: '60dB（安全）' },
           { label: 'うるさいレストラン、掃除機', value: '70~80dB（注意）' },
-          { label: '安全基準線（8時間以上の暴露禁止）', value: '85dB', highlight: 'bold' },
+          { label: 'NIOSHの推奨限度（1日8時間）', value: '85dB', highlight: 'bold' },
           { label: '地下鉄の騒音、芝刈り機', value: '90~100dB（危険）', highlight: 'warn' },
           { label: 'クラブ、ロックコンサート、最大音量イヤホン', value: '105~110dB（非常に危険）', highlight: 'danger' },
         ],
-        footnote: '* スマートフォンのボリュームの60~70%程度が通常80~85dBに相当します。',
+        footnote: '* 数値はおおよその例です。同じ音量でも、実際の音圧はイヤホンや機器によって大きく異なります。',
       },
       rule6060: {
         heading: '3. 聴力を守る「60/60ルール」',
-        intro: '聴覚専門家が最も覚えやすいルールとして推薦する60/60ルールです。',
+        intro: '覚えやすく広く知られている聴取習慣です。医学的な安全基準ではありません。',
         volume: {
           icon: '🔊',
           title: '音量は最大60%以下に',
@@ -227,18 +227,25 @@ const CONTENT: Record<LangCode, HearingData> = {
       },
       anc: {
         heading: '4. ノイズキャンセリング（ANC）と聴力保護の関係',
-        p1: 'アクティブノイズキャンセリング（ANC）機能は周囲の騒音を打ち消す技術です。この技術は聴力保護に非常に大きな助けになります。',
+        p1: 'アクティブノイズキャンセリング（ANC）機能は周囲の騒音を打ち消す技術です。騒がしい場所で音量を上げすぎにくくなります。',
         p2: '地下鉄やバスのような騒がしい環境（通常80~90dB）では、周囲の騒音を超えて音楽を聴くために無意識に音量を上げてしまいます。',
-        p3: 'ノイズキャンセリング機能を持つイヤホンを使用すると、低い音量でも音楽を鮮明に楽しめるため、聴力保護に非常に効果的です。',
+        p3: 'ノイズキャンセリング機能を持つイヤホンを使用すると、低い音量でも音楽を聴きやすくなります。ただしANC自体が聴力を守るわけではないため、音量も下げてください。',
       },
       eq: {
-        heading: '5. EQチューニングによる聴力保護効果',
+        heading: '5. EQで音量の上げすぎを避ける',
         p1: '合わないイヤホンで音楽を聴くとき、特定の帯域（例：ボーカル）が聴き取りにくくなり全体の音量を上げてしまいます。これにより、すでに十分大きい他の帯域の音もさらに大きくなり耳に負担をかけます。',
-        p2: 'EQ FreeSetでイヤホンのバランスを整えると、全体の音量を下げても全ての楽器とボーカルが鮮明に聴こえる効果が得られ、これが直接的な聴力保護につながります。',
+        p2: 'EQ FreeSetでイヤホンのバランスを整えると、聴き取りにくい帯域のために全体の音量を上げることを減らせます。EQが聴力を保護・治療するわけではなく、実際に音量を下げることで役立ちます。',
         ctaDesc: '音量を下げても鮮明な自分だけのEQを探す',
       },
     },
   },
+}
+
+const NOTICE: Record<LangCode, string> = {
+  ko: '이 글은 일반적인 정보이며 의학적 조언이 아닙니다. 귀가 울리거나 잘 들리지 않으면 이비인후과 진료를 받으세요.',
+  en: 'This article is general information, not medical advice. If you notice ringing or reduced hearing, please see a doctor.',
+  zh: '本文仅为一般信息，不构成医疗建议。如出现耳鸣或听力下降，请就医。',
+  ja: 'この記事は一般的な情報であり、医学的な助言ではありません。耳鳴りや聞こえにくさを感じたら、耳鼻咽喉科を受診してください。',
 }
 
 export default function HearingHealthContent() {
@@ -333,6 +340,13 @@ export default function HearingHealthContent() {
             </div>
           </div>
         </section>
+
+        <p className="text-sm text-muted-foreground leading-relaxed">
+          {NOTICE[lang]}{' '}
+          <a href="https://www.cdc.gov/niosh/noise/about/noise.html" target="_blank" rel="noopener noreferrer" className="underline">NIOSH</a>
+          {' · '}
+          <a href="https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss" target="_blank" rel="noopener noreferrer" className="underline">WHO</a>
+        </p>
 
         <div className="flex justify-between items-center pt-8 border-t">
           <Button variant="ghost" asChild>

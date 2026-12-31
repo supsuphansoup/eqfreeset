@@ -47,7 +47,7 @@ const ko = {
     footerTerms: '이용약관',
     footerPrivacy: '개인정보 처리방침',
     footerLicense: 'AutoEq 라이선스',
-    footerSuno: 'These demo sounds were created with Suno AI.',
+    footerSuno: '샘플 음원은 Suno AI로 만들었습니다.',
     footerCopyright: '© 2026 EQ FreeSet. All rights reserved.',
   },
   // 테스트 — 기기 선택
@@ -160,7 +160,7 @@ const ko = {
     earlyStop: '조기 완료',
     retest: '다시 테스트하기',
     retestDesc: '설정이 마음에 들지 않으시면 다시 테스트해보세요',
-    shareText: '에 최적화된 EQ를 찾았어요! \nEQ FreeSet에서 나만의 EQ를 무료로 찾아보세요 👉 https://eqfreeset.pages.dev',
+    shareText: '에 최적화된 EQ를 찾았어요! \nEQ FreeSet에서 나만의 EQ를 무료로 찾아보세요 👉 {url}',
     shareTitle: '나의 EQ 설정 결과',
     shareCopied: '공유 링크가 클립보드에 복사되었습니다.',
     insightFlat: '기기 기본 보정에서 크게 바꾸지 않는 쪽을 선택했습니다. 아래 값에는 기기 기본 보정도 포함되어 있습니다.',

@@ -2,11 +2,12 @@ import { MetadataRoute } from 'next'
 import { GUIDES } from '@/lib/guides'
 import { FEATURED_DEVICES } from '@/lib/device-guides'
 import { ROUTE_LANGS, isLocalizedPath, languageAlternates, localizePath } from '@/lib/locale-routes'
+import { SITE_URL } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://eqfreeset.pages.dev'
+  const baseUrl = SITE_URL
 
   const entries: MetadataRoute.Sitemap = [
     {

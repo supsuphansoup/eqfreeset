@@ -14,208 +14,240 @@ type PrivacyData = {
 const CONTENT: Record<LangCode, PrivacyData> = {
   ko: {
     title: '개인정보 처리방침',
-    effectiveDate: '시행일자: 2026년 5월 1일',
+    effectiveDate: '시행일자: 2027년 1월 1일 (이전 시행일자: 2026년 5월 1일)',
     sections: [
       {
-        heading: '1. 수집하는 개인정보 (무수집 원칙)',
+        heading: '1. 처리하는 정보와 목적',
         body: [
-          'EQ FreeSet은 회원가입이나 로그인을 요구하지 않으며, 사용자를 식별할 수 있는 어떠한 개인정보도 서버에 수집하거나 저장하지 않습니다.',
-          '테스트 진행 과정에서 선택한 기기 정보와 테스트 결과(EQ 설정값)는 전적으로 사용자의 브라우저 로컬 스토리지(Local Storage)에만 저장됩니다. 브라우저 데이터를 삭제하면 모든 정보가 함께 사라집니다.',
+          'EQ FreeSet은 회원가입이나 로그인을 요구하지 않습니다. 다만 아래 정보는 외부 서비스를 통해 처리됩니다.',
+          '방문 통계 (Google Analytics, Microsoft Clarity): 방문한 페이지와 시각, 유입 경로, 브라우저·기기 종류, 대략적인 지역, 쿠키 식별자, 클릭·스크롤 등 화면 사용 기록, 테스트 시작·완료와 고른 이어폰 모델. 서비스 개선과 이용 통계에 씁니다. IP 주소는 접속 과정에서 각 서비스에 전달됩니다.',
+          '문의 (Formspree): 문의 내용과 선택 입력한 이메일 주소. 답변에만 씁니다.',
+          '사이트 제공 (Cloudflare): 접속 과정에서 IP 주소 등 접속 기록이 처리될 수 있습니다. 사이트 전송과 보안에 필요합니다.',
         ],
       },
       {
-        heading: '2. 광고 및 쿠키 (Google AdSense)',
+        heading: '2. 기기 안에서만 처리하는 정보',
         body: [
-          '본 서비스는 Google AdSense를 통해 광고를 게재합니다. Google을 비롯한 제3자 광고 업체는 쿠키를 사용하여 맞춤형 광고를 제공할 수 있습니다.',
-          '광고 게재 과정에서 Google은 방문 페이지 URL 및 시간, 브라우저 유형 및 운영체제, 익명화된 IP 주소, 쿠키 및 광고 식별자 등을 수집할 수 있습니다.',
-          'Google을 포함한 제3자 공급업체는 쿠키를 사용하여 사용자가 본 웹사이트 또는 다른 웹사이트를 이전에 방문한 기록을 바탕으로 광고를 게재합니다. Google은 광고 쿠키를 사용하여 사용자의 본 사이트 및 인터넷상의 다른 사이트 방문 기록에 기반한 광고를 사용자와 파트너에게 제공할 수 있습니다.',
-          '사용자는 Google 광고 설정(https://adssettings.google.com)에서 맞춤 광고를 해제할 수 있으며, www.aboutads.info/choices 를 방문하여 제3자 공급업체의 맞춤 광고용 쿠키 사용을 해제할 수도 있습니다. 자세한 내용은 Google의 광고 정책(https://policies.google.com/technologies/ads)에서 확인할 수 있습니다.',
+          '업로드한 음악 파일과 마이크 테스트 소리는 브라우저 안에서만 처리하며 서버로 보내지 않습니다.',
+          '테스트 결과(EQ 값), 언어·테마·쿠키 선택은 브라우저 저장소(Local Storage 등)에만 저장됩니다. 브라우저에서 사이트 데이터를 지우면 함께 삭제됩니다. 결과 공유 링크에는 기기 이름과 EQ 값이 들어 있으므로 링크를 받은 사람은 볼 수 있습니다.',
         ],
       },
       {
-        heading: '3. 통계 및 서비스 개선을 위한 데이터',
+        heading: '3. 보관 기간과 파기',
         body: [
-          '서비스 이용성 향상과 접속 통계를 위해 Google Analytics 및 Microsoft Clarity를 사용합니다. IP 주소, 방문 일시, 브라우저 종류, 사용 패턴 등 익명화된 비식별 정보가 수집될 수 있으나, 개인을 특정하는 데는 사용되지 않습니다.',
+          'Google Analytics의 사용자 단위 데이터는 속성 설정에 따라 2개월 또는 14개월, Microsoft Clarity의 화면 기록은 약 30일(일부 기록과 히트맵은 최대 9개월) 보관된 뒤 각 서비스에서 삭제됩니다.',
+          '문의 내용은 답변을 마치고 더 필요하지 않으면 삭제합니다. 그 전에도 요청하면 삭제합니다.',
         ],
       },
       {
-        heading: '4. 외부 서비스 연동 (Formspree)',
+        heading: '4. 처리 위탁과 국외 이전',
         body: [
-          '개발자와 소통 폼을 통해 문의를 남기실 경우, 이메일 주소와 문의 내용이 Formspree를 통해 전송됩니다. 이 정보는 문의 응대 목적으로만 사용되며 제3자에게 제공되지 않습니다.',
+          '위 정보는 접속하거나 문의를 보낼 때 네트워크를 통해 다음 업체로 전송되어 미국 등에서 처리됩니다. 정보를 판매하지 않습니다.',
+          'Google LLC (미국): 방문 통계 — https://policies.google.com/privacy',
+          'Microsoft Corporation (미국): 방문 통계 — https://privacy.microsoft.com/privacystatement',
+          'Formspree, Inc. (미국): 문의 접수 — https://formspree.io/legal/privacy-policy',
+          'Cloudflare, Inc. (미국): 사이트 호스팅 — https://www.cloudflare.com/privacypolicy/',
         ],
       },
       {
-        heading: '5. 개인정보의 제3자 제공 및 위탁',
+        heading: '5. 쿠키와 거부 방법',
         body: [
-          '본 서비스는 Google AdSense 운영 목적 외에는 사용자의 개인정보를 제3자에게 제공하거나 처리를 위탁하지 않습니다.',
+          '유럽경제지역·영국·스위스에서 접속한 것으로 보이면 동의하기 전까지 통계 도구를 불러오지 않습니다. 다른 지역에서는 기본으로 사용하며, 화면 아래쪽의 "쿠키 설정"에서 언제든 거부하거나 선택을 바꿀 수 있습니다. 거부해도 모든 기능을 쓸 수 있습니다.',
+          '브라우저 설정에서 쿠키를 막거나 Google의 차단 도구(https://tools.google.com/dlpage/gaoptout)를 쓸 수도 있습니다.',
         ],
       },
       {
-        heading: '6. 쿠키 거부 방법',
+        heading: '6. 광고 (Google AdSense)',
         body: [
-          '사용자는 브라우저 설정을 통해 쿠키 저장을 거부하거나 삭제할 수 있습니다. Chrome: 설정 → 개인정보 보호 및 보안 → 쿠키 및 기타 사이트 데이터 / Safari: 환경설정 → 개인정보 보호 → 쿠키 및 웹사이트 데이터 / Firefox: 설정 → 개인정보 보호 → 쿠키 및 사이트 데이터',
+          '현재 이 사이트는 광고를 게재하지 않습니다. 앞으로 Google AdSense 광고를 게재하면 이 방침을 고쳐 알리고, 필요한 지역에서는 먼저 동의를 받습니다.',
+          '광고를 게재하는 경우 Google을 포함한 제3자 공급업체는 쿠키를 사용하여 사용자가 이 사이트나 다른 사이트를 방문한 기록을 바탕으로 광고를 게재할 수 있습니다. 맞춤 광고는 Google 광고 설정(https://adssettings.google.com)이나 www.aboutads.info/choices 에서 해제할 수 있습니다.',
         ],
       },
       {
-        heading: '7. 문의처',
+        heading: '7. 이용자의 권리와 문의처',
         body: [
-          '서비스 이용 및 개인정보 관련 문의사항은 개발자와 소통 페이지를 통해 연락해 주시기 바랍니다.',
+          '자신의 정보에 대한 열람·정정·삭제·처리 정지를 요청할 수 있습니다. 로그인이 없어 통계 기록은 누구의 것인지 확인하지 못할 수 있습니다.',
+          '개인정보 보호 담당: EQ FreeSet 운영자. "개발자와 소통" 페이지(/contact)로 연락해 주세요. 만 14세 미만은 보호자의 동의 없이 이메일 주소를 입력하지 말아 주세요.',
         ],
       },
     ],
   },
   en: {
     title: 'Privacy Policy',
-    effectiveDate: 'Effective Date: May 1, 2026',
+    effectiveDate: 'Effective January 1, 2027 (previous version: May 1, 2026)',
     sections: [
       {
-        heading: '1. Personal Information (No-Collection Policy)',
+        heading: '1. What Is Processed and Why',
         body: [
-          'EQ FreeSet does not require account registration or login, and collects no personally identifiable information on its servers.',
-          'Device selections and test results (EQ settings) are stored exclusively in your browser\'s Local Storage. Clearing your browser data removes all stored information.',
+          'EQ FreeSet has no accounts or login. The following information is processed through external services.',
+          'Visit statistics (Google Analytics, Microsoft Clarity): pages and times visited, referrer, browser and device type, approximate region, cookie identifiers, on-page usage such as clicks and scrolling, test starts and completions, and the earphone model you choose. Used to improve the service and measure usage. Your IP address is transmitted to these services when you connect.',
+          'Contact form (Formspree): your message and, if you enter one, your email address. Used only to reply.',
+          'Site delivery (Cloudflare): connection logs such as IP addresses may be processed to deliver and secure the site.',
         ],
       },
       {
-        heading: '2. Advertising & Cookies (Google AdSense)',
+        heading: '2. What Stays on Your Device',
         body: [
-          'This service displays ads via Google AdSense. Google and third-party advertisers may use cookies to serve personalized ads based on your browsing history.',
-          'Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.',
-          'You may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com), or opt out of a third-party vendor’s use of cookies for personalized advertising by visiting www.aboutads.info/choices. For more information, see Google’s advertising policy (https://policies.google.com/technologies/ads).',
-          'During ad serving, Google may collect: visited page URLs and timestamps, browser type and OS, anonymized IP address, and advertising identifiers.',
+          'Music files you upload and microphone test audio are processed only in your browser and are never sent to a server.',
+          'Test results (EQ values) and your language, theme and cookie choices are kept only in browser storage. Clearing site data removes them. A shared result link contains the device name and EQ values, so anyone with the link can see them.',
         ],
       },
       {
-        heading: '3. Analytics Data',
+        heading: '3. Retention',
         body: [
-          'We use Google Analytics and Microsoft Clarity to improve the service. Anonymized data such as IP address, visit time, browser type, and usage patterns may be collected but is never used to identify individuals.',
+          'User-level Google Analytics data is kept for 2 or 14 months depending on the property setting. Microsoft Clarity recordings are kept for about 30 days (some recordings and heatmaps for up to 9 months). Each service then deletes them.',
+          'Contact messages are deleted once they have been answered and are no longer needed, or earlier if you ask.',
         ],
       },
       {
-        heading: '4. Third-Party Services (Formspree)',
+        heading: '4. Service Providers and International Transfers',
         body: [
-          'When you submit a message through the Contact form, your email and message are sent via Formspree to enable a reply. This information is used solely for responding to your inquiry and is not shared with third parties.',
+          'The information above is sent over the network to these companies when you visit or submit the form, and is processed in the United States and other countries. We do not sell your information.',
+          'Google LLC (USA): visit statistics — https://policies.google.com/privacy',
+          'Microsoft Corporation (USA): visit statistics — https://privacy.microsoft.com/privacystatement',
+          'Formspree, Inc. (USA): contact form — https://formspree.io/legal/privacy-policy',
+          'Cloudflare, Inc. (USA): site hosting — https://www.cloudflare.com/privacypolicy/',
         ],
       },
       {
-        heading: '5. Data Sharing',
+        heading: '5. Cookies and Your Choices',
         body: [
-          'We do not share or entrust user data to third parties except for Google AdSense advertising operations.',
+          'If you appear to be visiting from the European Economic Area, the UK or Switzerland, analytics tools are not loaded until you agree. Elsewhere they are on by default, and you can decline or change your choice at any time under "Cookie Settings" at the bottom of the page. Everything works the same if you decline.',
+          'You can also block cookies in your browser settings or use Google’s opt-out tool (https://tools.google.com/dlpage/gaoptout).',
         ],
       },
       {
-        heading: '6. Opting Out of Cookies',
+        heading: '6. Advertising (Google AdSense)',
         body: [
-          'You can refuse or delete cookies through your browser settings. Chrome: Settings → Privacy and Security → Cookies / Safari: Preferences → Privacy → Cookies / Firefox: Settings → Privacy & Security → Cookies',
+          'This site does not currently show ads. If Google AdSense ads are added, we will update this policy and ask for consent first where it is required.',
+          'When ads are shown, third-party vendors, including Google, may use cookies to serve ads based on your visits to this and other websites. You can turn off personalized ads in Google Ads Settings (https://adssettings.google.com) or at www.aboutads.info/choices.',
         ],
       },
       {
-        heading: '7. Contact',
+        heading: '7. Your Rights and Contact',
         body: [
-          'For any questions regarding privacy or the service, please reach out through the Contact page.',
+          'You may ask to access, correct, delete or restrict the processing of your information, withdraw consent, or complain to your local data protection authority. Because there is no login, we may be unable to tell which statistics belong to you.',
+          'Contact: the operator of EQ FreeSet, through the Contact page (/contact). If you are under 14, please do not enter an email address without a guardian’s consent.',
         ],
       },
     ],
   },
   zh: {
     title: '隐私政策',
-    effectiveDate: '生效日期：2026年5月1日',
+    effectiveDate: '生效日期：2027年1月1日（上一版本：2026年5月1日）',
     sections: [
       {
-        heading: '1. 个人信息收集（不收集原则）',
+        heading: '1. 处理的信息与目的',
         body: [
-          'EQ FreeSet不要求注册账号或登录，不在服务器上收集或存储任何可识别个人身份的信息。',
-          '测试过程中选择的设备信息和测试结果（EQ设置值）仅存储在用户浏览器的本地存储中。清除浏览器数据后，所有信息将随之消失。',
+          'EQ FreeSet不要求注册或登录，但以下信息会通过外部服务处理。',
+          '访问统计（Google Analytics、Microsoft Clarity）：访问的页面与时间、来源、浏览器与设备类型、大致地区、Cookie标识符、点击和滚动等页面使用记录、测试的开始与完成，以及所选的耳机型号。用于改进服务和统计使用情况。连接时IP地址会传送给这些服务。',
+          '联系表单（Formspree）：留言内容，以及您选填的邮箱地址。仅用于回复。',
+          '网站传输（Cloudflare）：为传输和保护网站，可能处理IP地址等连接记录。',
         ],
       },
       {
-        heading: '2. 广告与Cookie（Google AdSense）',
+        heading: '2. 仅在您的设备上处理的信息',
         body: [
-          '本服务通过Google AdSense投放广告。Google及第三方广告商可能使用Cookie提供个性化广告。',
-          '包括Google在内的第三方供应商会使用Cookie，根据用户此前对本网站或其他网站的访问记录投放广告。Google通过广告Cookie，可根据用户对本网站及互联网上其他网站的访问情况，向用户投放其本身及合作伙伴的广告。',
-          '用户可访问Google广告设置（https://adssettings.google.com）停用个性化广告，或访问 www.aboutads.info/choices 停用第三方供应商用于个性化广告的Cookie。详情请参阅Google广告政策（https://policies.google.com/technologies/ads）。',
-          '广告投放过程中，Google可能收集：访问页面URL及时间、浏览器类型和操作系统、匿名化IP地址及广告标识符。',
+          '您上传的音乐文件和麦克风测试声音仅在浏览器内处理，不会发送到服务器。',
+          '测试结果（EQ数值）以及语言、主题和Cookie选择仅保存在浏览器存储中，清除网站数据即会删除。分享链接包含设备名称和EQ数值，收到链接的人可以看到。',
         ],
       },
       {
-        heading: '3. 统计与服务改进数据',
+        heading: '3. 保存期限',
         body: [
-          '我们使用Google Analytics和Microsoft Clarity改善服务。可能收集IP地址、访问时间、浏览器类型等匿名化信息，但不会用于识别个人。',
+          'Google Analytics的用户级数据按媒体资源设置保存2个月或14个月；Microsoft Clarity的录制内容保存约30天（部分录制和热图最长9个月），之后由各服务删除。',
+          '联系内容在回复完毕且不再需要后删除，您也可以要求提前删除。',
         ],
       },
       {
-        heading: '4. 第三方服务（Formspree）',
+        heading: '4. 委托处理与跨境传输',
         body: [
-          '通过联系表单留言时，您输入的邮箱和内容将通过Formspree发送以便回复。该信息仅用于回复问询，不会提供给第三方。',
+          '当您访问网站或提交表单时，上述信息会通过网络发送给以下公司，并在美国等地处理。我们不出售您的信息。',
+          'Google LLC（美国）：访问统计 — https://policies.google.com/privacy',
+          'Microsoft Corporation（美国）：访问统计 — https://privacy.microsoft.com/privacystatement',
+          'Formspree, Inc.（美国）：联系表单 — https://formspree.io/legal/privacy-policy',
+          'Cloudflare, Inc.（美国）：网站托管 — https://www.cloudflare.com/privacypolicy/',
         ],
       },
       {
-        heading: '5. 个人信息第三方提供',
+        heading: '5. Cookie与拒绝方法',
         body: [
-          '除Google AdSense广告运营目的外，本服务不向第三方提供或委托处理用户个人信息。',
+          '如果您看起来是从欧洲经济区、英国或瑞士访问，在您同意之前不会加载统计工具。其他地区默认启用，您可随时在页面底部的"Cookie设置"中拒绝或更改选择。拒绝后所有功能仍可正常使用。',
+          '您也可以在浏览器设置中阻止Cookie，或使用Google的停用工具（https://tools.google.com/dlpage/gaoptout）。',
         ],
       },
       {
-        heading: '6. Cookie拒绝方法',
+        heading: '6. 广告（Google AdSense）',
         body: [
-          '您可以通过浏览器设置拒绝或删除Cookie。Chrome：设置→隐私和安全→Cookie / Safari：偏好设置→隐私→Cookie / Firefox：设置→隐私与安全→Cookie',
+          '本网站目前不展示广告。今后如投放Google AdSense广告，我们会更新本政策，并在需要的地区事先征得同意。',
+          '投放广告时，包括Google在内的第三方供应商可能使用Cookie，根据您对本网站及其他网站的访问记录展示广告。您可以在Google广告设置（https://adssettings.google.com）或 www.aboutads.info/choices 停用个性化广告。',
         ],
       },
       {
-        heading: '7. 联系方式',
+        heading: '7. 您的权利与联系方式',
         body: [
-          '如有关于隐私或服务使用的问题，请通过联系页面与我们联系。',
+          '您可以要求查阅、更正、删除您的信息或停止处理。由于没有登录功能，我们可能无法确认哪些统计记录属于您。',
+          '联系人：EQ FreeSet运营者，请通过"联系开发者"页面（/contact）联系。未满14周岁者请勿在未经监护人同意的情况下填写邮箱。',
         ],
       },
     ],
   },
   ja: {
     title: 'プライバシーポリシー',
-    effectiveDate: '施行日：2026年5月1日',
+    effectiveDate: '施行日：2027年1月1日（前回の施行日：2026年5月1日）',
     sections: [
       {
-        heading: '1. 個人情報の収集（無収集の原則）',
+        heading: '1. 取り扱う情報と目的',
         body: [
-          'EQ FreeSetは会員登録やログインを必要とせず、ユーザーを識別できる個人情報をサーバーに収集・保存しません。',
-          'テスト中に選択したデバイス情報とテスト結果（EQ設定値）はブラウザのLocal Storageのみに保存されます。ブラウザのデータを削除すると、すべての情報が消去されます。',
+          'EQ FreeSetは会員登録やログインを必要としません。ただし、以下の情報は外部サービスを通じて処理されます。',
+          'アクセス統計（Google Analytics、Microsoft Clarity）：閲覧したページと日時、参照元、ブラウザ・端末の種類、おおよその地域、Cookie識別子、クリックやスクロールなどの画面利用記録、テストの開始・完了、選択したイヤホンの機種。サービス改善と利用統計に使用します。IPアドレスは接続時に各サービスへ送信されます。',
+          'お問い合わせ（Formspree）：お問い合わせ内容と、任意で入力したメールアドレス。返信のみに使用します。',
+          'サイトの配信（Cloudflare）：サイトの配信と保護のため、IPアドレスなどの接続記録が処理される場合があります。',
         ],
       },
       {
-        heading: '2. 広告とCookie（Google AdSense）',
+        heading: '2. 端末内だけで処理する情報',
         body: [
-          '本サービスはGoogle AdSenseを通じて広告を掲載します。Googleおよび第三者広告会社は、Cookieによりパーソナライズされた広告を提供する場合があります。',
-          'Googleなどの第三者配信事業者は、Cookieを使用して、ユーザーが本サイトや他のサイトに過去にアクセスした際の情報に基づいて広告を配信します。Googleは広告Cookieを使用することにより、ユーザーが本サイトやインターネット上の他のサイトにアクセスした際の情報に基づいて、Googleやそのパートナーが適切な広告を表示できます。',
-          'ユーザーは、Googleの広告設定（https://adssettings.google.com）でパーソナライズ広告を無効にできます。また、www.aboutads.info/choices にアクセスすれば、第三者配信事業者がパーソナライズ広告の掲載で使用するCookieを無効にできます。詳しくはGoogleの広告ポリシー（https://policies.google.com/technologies/ads）をご覧ください。',
-          '広告配信の過程でGoogleは、訪問ページのURLと時刻、ブラウザの種類とOS、匿名化されたIPアドレス、広告IDなどを収集する場合があります。',
+          'アップロードした音楽ファイルとマイクテストの音声はブラウザ内だけで処理し、サーバーには送信しません。',
+          'テスト結果（EQ値）と、言語・テーマ・Cookieの選択はブラウザのストレージにのみ保存されます。サイトデータを消去すると削除されます。結果の共有リンクには機器名とEQ値が含まれるため、リンクを受け取った人は閲覧できます。',
         ],
       },
       {
-        heading: '3. 統計およびサービス改善のためのデータ',
+        heading: '3. 保存期間と削除',
         body: [
-          'Google AnalyticsとMicrosoft Clarityを使用してサービスを改善します。IPアドレス、訪問日時、ブラウザの種類などの匿名化された情報が収集される場合がありますが、個人の特定には使用されません。',
+          'Google Analyticsのユーザー単位のデータはプロパティの設定により2か月または14か月、Microsoft Clarityの画面記録は約30日（一部の記録とヒートマップは最長9か月）保存された後、各サービスで削除されます。',
+          'お問い合わせ内容は、返信が終わり不要になった時点で削除します。それ以前でもご依頼があれば削除します。',
         ],
       },
       {
-        heading: '4. 外部サービス連携（Formspree）',
+        heading: '4. 外部送信先と国外移転',
         body: [
-          'お問い合わせフォームからのメッセージは、Formspreeを通じて送信されます。この情報はお問い合わせへの回答のみに使用され、第三者に提供されることはありません。',
+          '上記の情報は、サイトの閲覧時またはフォームの送信時にネットワークを通じて以下の事業者へ送信され、米国などで処理されます。情報の販売は行いません。',
+          'Google LLC（米国）：アクセス統計 — https://policies.google.com/privacy',
+          'Microsoft Corporation（米国）：アクセス統計 — https://privacy.microsoft.com/privacystatement',
+          'Formspree, Inc.（米国）：お問い合わせの受付 — https://formspree.io/legal/privacy-policy',
+          'Cloudflare, Inc.（米国）：サイトのホスティング — https://www.cloudflare.com/privacypolicy/',
         ],
       },
       {
-        heading: '5. 個人情報の第三者提供',
+        heading: '5. Cookieと拒否の方法',
         body: [
-          'Google AdSenseの広告運営目的以外で、ユーザーの個人情報を第三者に提供または委託することはありません。',
+          '欧州経済領域・英国・スイスからのアクセスと見られる場合、同意いただくまで解析ツールを読み込みません。その他の地域では初期設定で使用し、ページ下部の「Cookie設定」からいつでも拒否・変更できます。拒否してもすべての機能を使えます。',
+          'ブラウザの設定でCookieをブロックするか、Googleのオプトアウトツール（https://tools.google.com/dlpage/gaoptout）を利用することもできます。',
         ],
       },
       {
-        heading: '6. Cookieの拒否方法',
+        heading: '6. 広告（Google AdSense）',
         body: [
-          'ブラウザの設定からCookieを拒否または削除できます。Chrome：設定→プライバシーとセキュリティ→Cookie / Safari：環境設定→プライバシー→Cookie / Firefox：設定→プライバシーとセキュリティ→Cookie',
+          '現在、本サイトは広告を掲載していません。今後Google AdSenseの広告を掲載する場合は本ポリシーを更新してお知らせし、必要な地域では事前に同意を得ます。',
+          '広告を掲載する場合、Googleなどの第三者配信事業者がCookieを使用し、本サイトや他のサイトへのアクセス情報に基づいて広告を配信することがあります。パーソナライズ広告は、Googleの広告設定（https://adssettings.google.com）または www.aboutads.info/choices で無効にできます。',
         ],
       },
       {
-        heading: '7. お問い合わせ',
+        heading: '7. 利用者の権利とお問い合わせ先',
         body: [
-          'サービスの利用や個人情報に関するご質問は、お問い合わせページからご連絡ください。',
+          'ご自身の情報の開示・訂正・削除・利用停止を求めることができます。ログイン機能がないため、統計記録がどなたのものか確認できない場合があります。',
+          '担当：EQ FreeSet運営者。「開発者に連絡」ページ（/contact）からご連絡ください。14歳未満の方は、保護者の同意なしにメールアドレスを入力しないでください。',
         ],
       },
     ],

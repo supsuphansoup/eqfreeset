@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -85,6 +86,13 @@ const CONTENT: Record<LangCode, {
   },
 }
 
+const PRIVACY: Record<LangCode, { text: string; link: string }> = {
+  ko: { text: '보낸 내용과 이메일은 Formspree(미국)를 통해 전달되며 답변에만 씁니다.', link: '개인정보 처리방침' },
+  en: { text: 'Your message and email are delivered through Formspree (USA) and used only to reply.', link: 'Privacy Policy' },
+  zh: { text: '您的留言和邮箱将通过Formspree（美国）传送，仅用于回复。', link: '隐私政策' },
+  ja: { text: '送信内容とメールアドレスはFormspree（米国）を通じて届き、返信のみに使用します。', link: 'プライバシーポリシー' },
+}
+
 export default function ContactPage() {
   const { lang } = useLanguage()
   const c = CONTENT[lang] ?? CONTENT.ko
@@ -142,7 +150,7 @@ export default function ContactPage() {
               </Button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6" data-clarity-mask="true">
               <div className="space-y-2">
                 <label htmlFor="email" className="text-sm font-medium">
                   {c.emailLabel}
@@ -170,6 +178,9 @@ export default function ContactPage() {
               {error && (
                 <p className="text-sm text-destructive">{error}</p>
               )}
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                {PRIVACY[lang].text} <Link href="/privacy" className="underline">{PRIVACY[lang].link}</Link>
+              </p>
               <Button type="submit" disabled={isSubmitting} className="w-full btn-premium py-6 text-lg group">
                 <Send className="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" />
                 {isSubmitting ? c.submitting : c.submit}

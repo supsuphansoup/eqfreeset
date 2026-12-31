@@ -3,12 +3,15 @@
 import Link from '@/components/locale-link'
 import { usePathname } from 'next/navigation'
 import { useLanguage, type LangCode } from '@/lib/language-context'
+import { OPEN_CONSENT_EVENT } from '@/lib/analytics'
 import { GUIDES } from '@/lib/guides'
 
 type FooterData = {
   service: string
   guides: string
   site: string
+  cookies: string
+  trademark: string
   links: {
     home: string
     test: string
@@ -28,6 +31,8 @@ const CONTENT: Record<LangCode, FooterData> = {
     service: '서비스',
     guides: '가이드',
     site: '사이트 정보',
+    cookies: '쿠키 설정',
+    trademark: '제품명과 상표는 각 소유자의 것입니다. EQ FreeSet은 이어폰·헤드폰 제조사와 제휴하거나 후원받지 않는 독립 서비스입니다.',
     links: {
       home: '홈',
       test: '기기 EQ 테스트',
@@ -38,13 +43,15 @@ const CONTENT: Record<LangCode, FooterData> = {
       contact: '개발자와 소통',
       terms: '이용약관',
       privacy: '개인정보 처리방침',
-      license: 'AutoEq 라이선스',
+      license: '라이선스·데이터 출처',
     },
   },
   en: {
     service: 'Service',
     guides: 'Guides',
     site: 'About',
+    cookies: 'Cookie Settings',
+    trademark: 'Product names and trademarks belong to their respective owners. EQ FreeSet is an independent service and is not affiliated with or endorsed by any earphone or headphone manufacturer.',
     links: {
       home: 'Home',
       test: 'Device EQ Test',
@@ -55,13 +62,15 @@ const CONTENT: Record<LangCode, FooterData> = {
       contact: 'Contact the Developer',
       terms: 'Terms of Service',
       privacy: 'Privacy Policy',
-      license: 'AutoEq License',
+      license: 'Licenses & Data Sources',
     },
   },
   zh: {
     service: '服务',
     guides: '指南',
     site: '网站信息',
+    cookies: 'Cookie设置',
+    trademark: '产品名称和商标归各自所有者所有。EQ FreeSet是独立服务，与任何耳机制造商均无合作或赞助关系。',
     links: {
       home: '首页',
       test: '设备EQ测试',
@@ -72,13 +81,15 @@ const CONTENT: Record<LangCode, FooterData> = {
       contact: '联系开发者',
       terms: '服务条款',
       privacy: '隐私政策',
-      license: 'AutoEq 许可证',
+      license: '许可证与数据来源',
     },
   },
   ja: {
     service: 'サービス',
     guides: 'ガイド',
     site: 'サイト情報',
+    cookies: 'Cookie設定',
+    trademark: '製品名と商標は各所有者に帰属します。EQ FreeSetは独立したサービスであり、イヤホン・ヘッドホンメーカーとの提携や後援はありません。',
     links: {
       home: 'ホーム',
       test: 'デバイスEQテスト',
@@ -89,7 +100,7 @@ const CONTENT: Record<LangCode, FooterData> = {
       contact: '開発者に連絡',
       terms: '利用規約',
       privacy: 'プライバシーポリシー',
-      license: 'AutoEq ライセンス',
+      license: 'ライセンス・データ出典',
     },
   },
 }
@@ -149,10 +160,22 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {group.heading === c.site && (
+                  <li>
+                    <button
+                      type="button"
+                      onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
+                      className="hover:text-foreground transition-colors"
+                    >
+                      {c.cookies}
+                    </button>
+                  </li>
+                )}
               </ul>
             </div>
           ))}
         </nav>
+        <p className="mb-2 leading-relaxed">{c.trademark}</p>
         <p className="text-muted-foreground/60">{t.home.footerSuno}</p>
         <p className="text-muted-foreground/60 mt-0.5">{t.home.footerCopyright}</p>
       </div>

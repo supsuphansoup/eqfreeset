@@ -46,7 +46,7 @@ const en: Locale = {
     footerTerms: 'Terms of Service',
     footerPrivacy: 'Privacy Policy',
     footerLicense: 'AutoEq License',
-    footerSuno: 'These demo sounds were created with Suno AI.',
+    footerSuno: 'The sample tracks were created with Suno AI.',
     footerCopyright: '© 2026 EQ FreeSet. All rights reserved.',
   },
   device: {
@@ -153,7 +153,7 @@ const en: Locale = {
     earlyStop: 'Early Complete',
     retest: 'Test Again',
     retestDesc: 'Not satisfied? Try the test again',
-    shareText: ' EQ optimized! \nFind your perfect EQ for free at EQ FreeSet 👉 https://eqfreeset.pages.dev',
+    shareText: ' EQ optimized! \nFind your perfect EQ for free at EQ FreeSet 👉 {url}',
     shareTitle: 'My EQ Settings Result',
     shareCopied: 'Share link copied to clipboard.',
     insightFlat: 'Your choices stayed close to the device baseline. The values below include the device correction as well.',

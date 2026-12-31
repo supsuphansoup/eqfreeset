@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { GUIDES } from '@/lib/guides'
 import { getDeviceDisplayName } from '@/lib/device-guides'
 import { ROUTE_LANGS, languageAlternates, localizePath, type RouteLang } from '@/lib/locale-routes'
+import { SITE_URL } from '@/lib/site'
 
 // /en/, /zh/, /ja/ 페이지의 제목·설명 (한국어 페이지는 각 page.tsx의 metadata를 그대로 쓴다)
 
@@ -111,7 +112,7 @@ export function buildLocalizedMetadata(lang: RouteLang, path: string, meta: Meta
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: `https://eqfreeset.pages.dev${url}`,
+      url: `${SITE_URL}${url}`,
       siteName: 'EQ FreeSet',
       locale: OG_LOCALE[lang],
       type: 'website',

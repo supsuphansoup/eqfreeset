@@ -9,6 +9,7 @@ import { useTestStore, EQBand, TestResult, BAYESIAN_TOTAL_ROUNDS } from '@/lib/a
 import { combineEQ, EQ_Q, getPreampDb } from '@/lib/eq-processing'
 import { decodeSharedEQ, encodeSharedEQ, validBands } from '@/lib/result-share'
 import { experienceCopy } from '@/lib/experience-copy'
+import { track } from '@/lib/analytics'
 import { useLanguage } from '@/lib/language-context'
 import { findDeviceById } from '@/lib/device-db'
 import { findFeaturedIdByDeviceName, getDeviceLinkText } from '@/lib/device-guides'
@@ -207,6 +208,7 @@ function ResultPageContent() {
     const a = document.createElement('a')
     a.setAttribute('href', dataUri)
     a.setAttribute('download', `${optimalEQ.device}_eq_profile.json`)
+    track('eq_download')
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
@@ -215,6 +217,7 @@ function ResultPageContent() {
   const handleShare = async () => {
     if (!captureRef.current || isCapturing) return
     setIsCapturing(true)
+    track('result_share')
     try {
       const html2canvas = (await import('html2canvas')).default
       const isDark = document.documentElement.classList.contains('dark')
@@ -237,7 +240,7 @@ function ResultPageContent() {
       const existingShare = decodeSharedEQ(new URLSearchParams(window.location.hash.slice(1)).get('eq') ?? '')
       const payload = encodeSharedEQ({ v: 1, device: optimalEQ.device, bands: optimalEQ.bands, delta: existingShare?.delta ?? delta })
       const shareUrl = `${window.location.origin}/result/#eq=${payload}`
-      const shareTextContent = `${optimalEQ?.device ?? '기기'}${r.shareText.replace('https://eqfreeset.pages.dev', shareUrl)}`
+      const shareTextContent = `${optimalEQ?.device ?? '기기'}${r.shareText.replace('{url}', shareUrl)}`
 
       // Web Share API with files (mobile)
       if (

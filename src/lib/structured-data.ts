@@ -1,10 +1,9 @@
 import type { LangCode } from '@/lib/language-context'
 import { GUIDES } from '@/lib/guides'
 import { localizePath, splitLangPath } from '@/lib/locale-routes'
+import { SITE_URL } from '@/lib/site'
 
 // 검색 결과에 경로·사이트 정보가 붙도록 하는 schema.org 구조화 데이터
-
-export const SITE_URL = 'https://eqfreeset.pages.dev'
 
 const LABELS: Record<LangCode, { guide: string; eq: string; desc: string }> = {
   ko: { guide: '가이드', eq: '기기별 EQ', desc: 'A/B 블라인드 테스트로 이어폰·헤드폰에 맞는 이퀄라이저 설정을 무료로 찾는 서비스' },

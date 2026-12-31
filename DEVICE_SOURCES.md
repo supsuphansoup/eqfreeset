@@ -3,7 +3,7 @@
 2026-12-30 기준. `src/lib/device-db.ts`의 `baseEQ`가 어떤 측정에서 왔는지 기록한다.
 
 - **AutoEq**: [AutoEq](https://github.com/jaakkopasanen/AutoEq) `results/`의 해당 경로에 있는 `FixedBandEQ.txt` 값(마지막 결과 갱신 2025-07-20).
-- **허락 대기**: AutoEq에 없고 squig.link에 공개 측정이 있는 신제품. 재사용을 허락하는 라이선스를 찾지 못해(2026-12-30 기준) 측정자의 허락을 받을 때까지 모든 밴드를 0 dB로 둔다. 표에는 허락을 구할 측정만 적는다.
+- **허락 대기**: AutoEq에 없고 squig.link에 공개 측정이 있는 신제품. 재사용을 허락하는 라이선스를 찾지 못해(2026-12-30 기준) 측정자의 허락을 받을 때까지 모든 밴드를 0 dB로 둔다. 표에는 허락을 구할 측정만 적는다. AutoEq에 있어도 원본이 RTINGS인 값은 RTINGS 약관(개인·비상업 용도, 2차 저작 금지)에 따라 같은 방식으로 0 dB로 두고, AutoEq에 다른 측정자의 값이 있으면 그 값으로 바꾼다(2026-12-31).
 - 모든 값은 ±10 dB로 제한한다. AutoEq의 피킹 필터(31.25/16000 Hz)를 앱에서는 32 Hz lowshelf, 16 kHz highshelf로 적용하므로 양 끝 대역은 근사치다.
 - 상태: `유지`(값 변경 없음), `갱신`(같은 기기의 `GraphicEQ` 추출값·추정값을 교체), `교체`(다른 기기·다른 모드의 값이거나 원본이 확인되지 않아 올바른 측정으로 교체), `추가`, `측정 없음`(이용할 수 있는 공개 측정을 구하지 못해 모든 밴드를 0 dB로 두고 화면에 표시. 측정을 구하면 `unmeasured`를 지우고 값을 넣는다), `허락 대기`(위 설명 참고).
 
@@ -12,8 +12,8 @@
 | `apple-airpods-pro-3` | Apple | AirPods Pro 3 | 없음 | earphonesarchive.squig.link · Apple AirPods Pro 3 (ANC - vol-4) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `apple-airpods-5` | Apple | AirPods 5 | 없음 | sai.squig.link · Apple Airpods 5 (ANC) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `apple-airpods-max-2` | Apple | AirPods Max 2 | 없음 | earphonesarchive.squig.link/headphones · Apple AirPods Max 2 (ANC) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
-| `apple-airpods-4-anc` | Apple | AirPods 4 ANC | AutoEq | Rtings/Bruel & Kjaer 5128 earbud/Apple AirPods 4 (ANC on) | AutoEq FixedBandEQ | 유지 |
-| `apple-airpods-4` | Apple | AirPods 4 | AutoEq | Rtings/Bruel & Kjaer 5128 earbud/Apple AirPods 4 | AutoEq FixedBandEQ | 유지 |
+| `apple-airpods-4-anc` | Apple | AirPods 4 ANC | AutoEq | Regan Cipher/earbud/Apple AirPods 4 (ANC on) | AutoEq FixedBandEQ | 교체 |
+| `apple-airpods-4` | Apple | AirPods 4 | 없음 | Rtings/Bruel & Kjaer 5128 earbud/Apple AirPods 4 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `apple-airpods-pro-2nd-gen` | Apple | AirPods Pro (2nd gen) | AutoEq | Filk/in-ear/Apple Airpods Pro 2 | AutoEq FixedBandEQ | 유지 |
 | `apple-airpods-pro-1st-gen` | Apple | AirPods Pro (1st gen) | AutoEq | Super Review/in-ear/Apple AirPods Pro | AutoEq FixedBandEQ | 유지 |
 | `apple-airpods-3rd-gen` | Apple | AirPods (3rd gen) | AutoEq | Super Review/earbud/Apple AirPods 3 | AutoEq FixedBandEQ | 유지 |
@@ -24,8 +24,8 @@
 | `samsung-galaxy-buds-core` | Samsung | Galaxy Buds Core | 없음 | musicafe.squig.link · Smsng Glx Buds Core ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `samsung-galaxy-buds4-pro` | Samsung | Galaxy Buds4 Pro | 없음 | dhrme.squig.link · Sam GBP4 ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `samsung-galaxy-buds4` | Samsung | Galaxy Buds4 | 없음 | 이용할 수 있는 공개 측정이 없어 0 dB로 둠 | - | 측정 없음 |
-| `samsung-galaxy-buds3-pro` | Samsung | Galaxy Buds3 Pro | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Samsung Galaxy Buds3 Pro | AutoEq FixedBandEQ | 유지 |
-| `samsung-galaxy-buds3` | Samsung | Galaxy Buds3 | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Samsung Galaxy Buds3 | AutoEq FixedBandEQ | 유지 |
+| `samsung-galaxy-buds3-pro` | Samsung | Galaxy Buds3 Pro | AutoEq | DHRME/in-ear/Samsung Galaxy Buds3 Pro | AutoEq FixedBandEQ | 교체 |
+| `samsung-galaxy-buds3` | Samsung | Galaxy Buds3 | AutoEq | Regan Cipher/earbud/Samsung Galaxy Buds 3 (ANC on) | AutoEq FixedBandEQ | 교체 |
 | `samsung-galaxy-buds2-pro` | Samsung | Galaxy Buds2 Pro | AutoEq | crinacle/711 in-ear/Samsung Galaxy Buds2 Pro | AutoEq FixedBandEQ | 갱신 |
 | `samsung-galaxy-buds2` | Samsung | Galaxy Buds2 | AutoEq | crinacle/711 in-ear/Samsung Galaxy Buds2 | AutoEq FixedBandEQ | 갱신 |
 | `samsung-galaxy-buds-fe` | Samsung | Galaxy Buds FE | AutoEq | DHRME/in-ear/Samsung Galaxy Buds FE | AutoEq FixedBandEQ | 갱신 |
@@ -44,29 +44,29 @@
 | `sony-wh-1000xm4` | Sony | WH-1000XM4 | AutoEq | crinacle/GRAS 43AG-7 over-ear/Sony WH-1000XM4 | AutoEq FixedBandEQ | 갱신 |
 | `sony-linkbuds-fit` | Sony | LinkBuds Fit | AutoEq | DHRME/in-ear/Sony LinkBuds Fit | AutoEq FixedBandEQ | 유지 |
 | `sony-linkbuds-s` | Sony | LinkBuds S | AutoEq | DHRME/in-ear/Sony LinkBuds S (ANC on) | AutoEq FixedBandEQ | 교체 |
-| `sony-linkbuds` | Sony | LinkBuds | AutoEq | Rtings/HMS II.3 earbud/Sony LinkBuds | AutoEq FixedBandEQ | 교체 |
+| `sony-linkbuds` | Sony | LinkBuds | 없음 | Rtings/HMS II.3 earbud/Sony LinkBuds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sony-wh-ult-wear` | Sony | ULT Wear (WH-ULT900N) | AutoEq | Kuulokenurkka/over-ear/Sony ULT WEAR | AutoEq FixedBandEQ | 유지 |
-| `sony-wh-ch720n` | Sony | WH-CH720N | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/Sony WH-CH720N | AutoEq FixedBandEQ | 갱신 |
-| `sony-wh-ch520` | Sony | WH-CH520 | AutoEq | Rtings/HMS II.3 over-ear/Sony WH-CH520 | AutoEq FixedBandEQ | 갱신 |
-| `sony-wf-c700n` | Sony | WF-C700N | AutoEq | Rtings/HMS II.3 in-ear/Sony WF-C700N | AutoEq FixedBandEQ | 갱신 |
+| `sony-wh-ch720n` | Sony | WH-CH720N | 없음 | Rtings/Bruel & Kjaer 5128 over-ear/Sony WH-CH720N (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `sony-wh-ch520` | Sony | WH-CH520 | 없음 | Rtings/HMS II.3 over-ear/Sony WH-CH520 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `sony-wf-c700n` | Sony | WF-C700N | 없음 | Rtings/HMS II.3 in-ear/Sony WF-C700N (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sony-wf-c500` | Sony | WF-C500 | AutoEq | Kazi/in-ear/Sony WF-C500 | AutoEq FixedBandEQ | 갱신 |
-| `sony-wh-xb910n` | Sony | WH-XB910N | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/Sony WH-XB910N | AutoEq FixedBandEQ | 갱신 |
-| `sony-inzone-buds` | Sony | INZONE Buds | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Sony INZONE Buds | AutoEq FixedBandEQ | 갱신 |
+| `sony-wh-xb910n` | Sony | WH-XB910N | 없음 | Rtings/Bruel & Kjaer 5128 over-ear/Sony WH-XB910N (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `sony-inzone-buds` | Sony | INZONE Buds | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/Sony INZONE Buds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sony-wh-1000xm3` | Sony | WH-1000XM3 | AutoEq | Kuulokenurkka/over-ear/Sony WH-1000XM3 (ANC on) | AutoEq FixedBandEQ | 교체 |
 | `bose-quietcomfort-headphones-2nd-gen` | Bose | QuietComfort Headphones (2nd gen) | 없음 | 이용할 수 있는 공개 측정이 없어 0 dB로 둠 | - | 측정 없음 |
 | `bose-quietcomfort-ultra-earbuds-2nd-gen` | Bose | QuietComfort Ultra Earbuds (2nd gen) | 없음 | dhrme.squig.link · Bose QC Ultra 2 ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `bose-quietcomfort-ultra-headphones-2nd-gen` | Bose | QuietComfort Ultra Headphones (2nd gen) | 없음 | earphonesarchive.squig.link/headphones · Bose QC Ultra Headphones (2nd Gen) (ANC) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `bose-quietcomfort-earbuds-2024` | Bose | QuietComfort Earbuds (2024) | AutoEq | DHRME/in-ear/Bose QuietComfort EarBuds 2024 | AutoEq FixedBandEQ | 유지 |
-| `bose-ultra-open-earbuds` | Bose | Ultra Open Earbuds | AutoEq | Rtings/Bruel & Kjaer 5128 earbud/Bose Ultra Open Earbuds | AutoEq FixedBandEQ | 유지 |
+| `bose-ultra-open-earbuds` | Bose | Ultra Open Earbuds | 없음 | Rtings/Bruel & Kjaer 5128 earbud/Bose Ultra Open Earbuds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `bose-quietcomfort-ultra-earbuds` | Bose | QuietComfort Ultra Earbuds | AutoEq | DHRME/in-ear/Bose QuietComfort Ultra Earbuds | AutoEq FixedBandEQ | 갱신 |
 | `bose-quietcomfort-ultra-headphones` | Bose | QuietComfort Ultra Headphones | AutoEq | HypetheSonics/over-ear/Bose QuietComfort Ultra Headphones | AutoEq FixedBandEQ | 갱신 |
-| `bose-quietcomfort-earbuds-ii` | Bose | QuietComfort Earbuds II | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Bose QuietComfort Earbuds II | AutoEq FixedBandEQ | 갱신 |
-| `bose-quietcomfort-earbuds` | Bose | QuietComfort Earbuds | AutoEq | Rtings/HMS II.3 in-ear/Bose QuietComfort Earbuds | AutoEq FixedBandEQ | 교체 |
+| `bose-quietcomfort-earbuds-ii` | Bose | QuietComfort Earbuds II | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/Bose QuietComfort Earbuds II (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `bose-quietcomfort-earbuds` | Bose | QuietComfort Earbuds | 없음 | Rtings/HMS II.3 in-ear/Bose QuietComfort Earbuds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `bose-quietcomfort-45` | Bose | QuietComfort 45 | AutoEq | Filk/over-ear/Bose QuietComfort 45 (ANC on) | AutoEq FixedBandEQ | 갱신 |
 | `bose-quietcomfort-headphones` | Bose | QuietComfort Headphones | AutoEq | HypetheSonics/over-ear/Bose QuietComfort | AutoEq FixedBandEQ | 유지 |
 | `bose-nc-700` | Bose | Noise Cancelling Headphones 700 | AutoEq | crinacle/GRAS 43AG-7 over-ear/Bose Noise Cancelling Headphones 700 | AutoEq FixedBandEQ | 갱신 |
 | `bose-qc-35-ii` | Bose | QuietComfort 35 II | AutoEq | crinacle/GRAS 43AG-7 over-ear/Bose QuietComfort 35 II | AutoEq FixedBandEQ | 갱신 |
-| `bose-sport-earbuds` | Bose | Sport Earbuds | AutoEq | Rtings/HMS II.3 in-ear/Bose Sport Earbuds | AutoEq FixedBandEQ | 갱신 |
+| `bose-sport-earbuds` | Bose | Sport Earbuds | 없음 | Rtings/HMS II.3 in-ear/Bose Sport Earbuds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sennheiser-mtw-5` | Sennheiser | Momentum True Wireless 5 | 없음 | dhrme.squig.link · SMTW5 ANC Neutral (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sennheiser-momentum-5` | Sennheiser | Momentum 5 Wireless | 없음 | earphonesarchive.squig.link/headphones · Sennheiser Momentum 5 (ANC) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `sennheiser-hdb-630` | Sennheiser | HDB 630 | 없음 | kuulokenurkka.squig.link · HDB 630 (ANC ON) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
@@ -87,53 +87,53 @@
 | `jbl-live-780nc` | JBL | Live 780NC | 없음 | kuulokenurkka.squig.link · Live 780NC (Maximum ANC) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `jbl-tune-530bt` | JBL | Tune 530BT | 없음 | kuulokenurkka.squig.link · Tune 530BT (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `jbl-endurance-peak-4` | JBL | Endurance Peak 4 | 없음 | dhrme.squig.link · JBL EndPeak 4 Def ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
-| `jbl-tune-770nc` | JBL | Tune 770NC | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/JBL Tune 770NC | AutoEq FixedBandEQ | 유지 |
+| `jbl-tune-770nc` | JBL | Tune 770NC | AutoEq | Kuulokenurkka/over-ear/JBL Tune 770NC (ANC on) | AutoEq FixedBandEQ | 교체 |
 | `jbl-tour-pro-3` | JBL | Tour Pro 3 | AutoEq | Filk/in-ear/JBL Tour Pro 3 (ANC on) | AutoEq FixedBandEQ | 유지 |
 | `jbl-tour-pro-2` | JBL | Tour Pro 2 | AutoEq | Kazi/in-ear/JBL Tour Pro 2 | AutoEq FixedBandEQ | 갱신 |
 | `jbl-tour-one-m2` | JBL | Tour One M2 | AutoEq | Filk/over-ear/JBL Tour One M2 (ANC on) | AutoEq FixedBandEQ | 갱신 |
-| `jbl-live-pro-2` | JBL | Live Pro 2 | AutoEq | Rtings/HMS II.3 in-ear/JBL Live Pro 2 TWS | AutoEq FixedBandEQ | 갱신 |
-| `jbl-live-free-nc-plus` | JBL | Live Free NC+ TWS | AutoEq | Rtings/HMS II.3 in-ear/JBL Live Free NC+ TWS | AutoEq FixedBandEQ | 유지 |
-| `jbl-tune-230nc` | JBL | Tune 230NC | AutoEq | Rtings/HMS II.3 in-ear/JBL Tune 230NC TWS | AutoEq FixedBandEQ | 갱신 |
-| `jbl-tune-130nc` | JBL | Tune 130NC | AutoEq | Rtings/HMS II.3 in-ear/JBL Tune 130NC TWS | AutoEq FixedBandEQ | 갱신 |
-| `jbl-wave-beam` | JBL | Wave Beam | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/JBL Vibe Beam | AutoEq FixedBandEQ | 유지 |
-| `jbl-wave-buds` | JBL | Wave Buds | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/JBL Vibe Buds | AutoEq FixedBandEQ | 유지 |
-| `jbl-endurance-peak-3` | JBL | Endurance Peak 3 | AutoEq | Rtings/HMS II.3 in-ear/JBL Endurance Peak 3 | AutoEq FixedBandEQ | 갱신 |
+| `jbl-live-pro-2` | JBL | Live Pro 2 | 없음 | Rtings/HMS II.3 in-ear/JBL Live Pro 2 TWS (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-live-free-nc-plus` | JBL | Live Free NC+ TWS | 없음 | Rtings/HMS II.3 in-ear/JBL Live Free NC+ TWS (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-tune-230nc` | JBL | Tune 230NC | 없음 | Rtings/HMS II.3 in-ear/JBL Tune 230NC TWS (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-tune-130nc` | JBL | Tune 130NC | 없음 | Rtings/HMS II.3 in-ear/JBL Tune 130NC TWS (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-wave-beam` | JBL | Wave Beam | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/JBL Vibe Beam (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-wave-buds` | JBL | Wave Buds | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/JBL Vibe Buds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `jbl-endurance-peak-3` | JBL | Endurance Peak 3 | 없음 | Rtings/HMS II.3 in-ear/JBL Endurance Peak 3 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `beats-360` | Beats | Beats 360 | 없음 | 이용할 수 있는 공개 측정이 없어 0 dB로 둠 | - | 측정 없음 |
 | `beats-powerbeats-pro-2` | Beats | Powerbeats Pro 2 | AutoEq | DHRME/in-ear/Beats PowerBeats Pro 2 | AutoEq FixedBandEQ | 유지 |
-| `beats-studio-pro` | Beats | Studio Pro | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/Beats Studio Pro | AutoEq FixedBandEQ | 교체 |
-| `beats-studio-buds-plus` | Beats | Studio Buds+ | AutoEq | Rtings/HMS II.3 in-ear/Beats Studio Buds + | AutoEq FixedBandEQ | 유지 |
+| `beats-studio-pro` | Beats | Studio Pro | 없음 | Rtings/Bruel & Kjaer 5128 over-ear/Beats Studio Pro (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `beats-studio-buds-plus` | Beats | Studio Buds+ | AutoEq | Kazi/in-ear/Beats Studio Buds + | AutoEq FixedBandEQ | 교체 |
 | `beats-studio-buds` | Beats | Studio Buds | AutoEq | oratory1990/in-ear/Beats Studio Buds | AutoEq FixedBandEQ | 유지 |
-| `beats-fit-pro` | Beats | Fit Pro | AutoEq | Rtings/HMS II.3 in-ear/Beats Fit Pro | AutoEq FixedBandEQ | 교체 |
+| `beats-fit-pro` | Beats | Fit Pro | 없음 | Rtings/HMS II.3 in-ear/Beats Fit Pro (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `beats-powerbeats-pro` | Beats | Powerbeats Pro | AutoEq | oratory1990/in-ear/Beats Powerbeats Pro | AutoEq FixedBandEQ | 교체 |
-| `beats-solo-4` | Beats | Solo 4 | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/Beats Solo 4 | AutoEq FixedBandEQ | 갱신 |
-| `beats-solo-buds` | Beats | Solo Buds | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Beats Solo Buds | AutoEq FixedBandEQ | 갱신 |
+| `beats-solo-4` | Beats | Solo 4 | 없음 | Rtings/Bruel & Kjaer 5128 over-ear/Beats Solo 4 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `beats-solo-buds` | Beats | Solo Buds | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/Beats Solo Buds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `soundcore-liberty-5-pro` | Soundcore | Liberty 5 Pro | 없음 | dhrme.squig.link · sc l5p ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `soundcore-liberty-5` | Soundcore | Liberty 5 | 없음 | dhrme.squig.link · SC L5 ANC SSig (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `soundcore-liberty-5-pro-max` | Soundcore | Liberty 5 Pro Max | 없음 | dhrme.squig.link · sc l5pm ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `soundcore-liberty-4-pro` | Soundcore | Liberty 4 Pro | AutoEq | DHRME/in-ear/Anker Liberty 4 Pro | AutoEq FixedBandEQ | 유지 |
 | `soundcore-liberty-4-nc` | Soundcore | Liberty 4 NC | AutoEq | DHRME/in-ear/Anker Soundcore Liberty 4 NC | AutoEq FixedBandEQ | 갱신 |
-| `soundcore-liberty-4` | Soundcore | Liberty 4 | AutoEq | Rtings/HMS II.3 in-ear/Anker Soundcore Liberty 4 | AutoEq FixedBandEQ | 교체 |
+| `soundcore-liberty-4` | Soundcore | Liberty 4 | 없음 | Rtings/HMS II.3 in-ear/Anker Soundcore Liberty 4 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `soundcore-liberty-3-pro` | Soundcore | Liberty 3 Pro | AutoEq | Harpo/in-ear/Anker Soundcore Liberty 3 Pro | AutoEq FixedBandEQ | 갱신 |
 | `soundcore-space-a40` | Soundcore | Space A40 | AutoEq | Regan Cipher/in-ear/Anker Soundcore Space A40 | AutoEq FixedBandEQ | 갱신 |
 | `soundcore-space-one` | Soundcore | Space One | AutoEq | oratory1990/over-ear/Anker Soundcore Space One | AutoEq FixedBandEQ | 갱신 |
-| `soundcore-space-q45` | Soundcore | Space Q45 | AutoEq | Rtings/Bruel & Kjaer 5128 over-ear/Anker Soundcore Space Q45 | AutoEq FixedBandEQ | 유지 |
+| `soundcore-space-q45` | Soundcore | Space Q45 | AutoEq | oratory1990/over-ear/Anker Soundcore Space Q45 (ANC on) | AutoEq FixedBandEQ | 교체 |
 | `soundcore-life-q30` | Soundcore | Life Q30 | AutoEq | Kuulokenurkka/over-ear/Anker Soundcore Life Q30 | AutoEq FixedBandEQ | 갱신 |
-| `soundcore-life-p3` | Soundcore | Life P3 | AutoEq | Rtings/HMS II.3 in-ear/Anker Soundcore Life P3 | AutoEq FixedBandEQ | 갱신 |
+| `soundcore-life-p3` | Soundcore | Life P3 | 없음 | Rtings/HMS II.3 in-ear/Anker Soundcore Life P3 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `jabra-elite-10-gen-2` | Jabra | Elite 10 Gen 2 | AutoEq | DHRME/in-ear/Jabra Elite 10 Gen 2 | AutoEq FixedBandEQ | 갱신 |
-| `jabra-elite-8-active-gen-2` | Jabra | Elite 8 Active Gen 2 | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Jabra Elite 8 Active Gen 2 | AutoEq FixedBandEQ | 갱신 |
+| `jabra-elite-8-active-gen-2` | Jabra | Elite 8 Active Gen 2 | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/Jabra Elite 8 Active Gen 2 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `jabra-elite-10` | Jabra | Elite 10 | AutoEq | DHRME/in-ear/Jabra Elite 10 | AutoEq FixedBandEQ | 갱신 |
 | `jabra-elite-8-active` | Jabra | Elite 8 Active | AutoEq | DHRME/in-ear/Jabra Elite 8 Active | AutoEq FixedBandEQ | 갱신 |
 | `jabra-elite-7-pro` | Jabra | Elite 7 Pro | AutoEq | oratory1990/in-ear/Jabra Elite 7 Pro | AutoEq FixedBandEQ | 갱신 |
-| `jabra-elite-7-active` | Jabra | Elite 7 Active | AutoEq | Rtings/HMS II.3 in-ear/Jabra Elite 7 Active | AutoEq FixedBandEQ | 갱신 |
+| `jabra-elite-7-active` | Jabra | Elite 7 Active | 없음 | Rtings/HMS II.3 in-ear/Jabra Elite 7 Active (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `jabra-elite-5` | Jabra | Elite 5 | AutoEq | DHRME/in-ear/Jabra Elite 5 | AutoEq FixedBandEQ | 갱신 |
-| `jabra-elite-4-active` | Jabra | Elite 4 Active | AutoEq | Rtings/HMS II.3 in-ear/Jabra Elite 4 Active | AutoEq FixedBandEQ | 갱신 |
+| `jabra-elite-4-active` | Jabra | Elite 4 Active | 없음 | Rtings/HMS II.3 in-ear/Jabra Elite 4 Active (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `nothing-headphone-a` | Nothing | Headphone (a) | 없음 | 이용할 수 있는 공개 측정이 없어 0 dB로 둠 | - | 측정 없음 |
 | `nothing-headphone-1` | Nothing | Headphone (1) | 없음 | kuulokenurkka.squig.link · Headphone (1) (ANC ON & Bluetooth) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `nothing-ear-3` | Nothing | Ear (3) | 없음 | dhrme.squig.link · NE3 ANC BalEQ (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `nothing-ear-open` | Nothing | Ear (open) | 없음 | earphonesarchive.squig.link · Nothing Ear (open) (Balance EQ) (vol 11 - 80dB@500Hz) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `cmf-headphone-pro` | Nothing | CMF Headphone Pro | 없음 | kuulokenurkka.squig.link · Headphone Pro (ANC MAX / Pop Preset) (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `cmf-buds-2-plus` | Nothing | CMF Buds 2 Plus | AutoEq | Regan Cipher/in-ear/CMF by Nothing Buds 2 Plus (ANC on, pop) | AutoEq FixedBandEQ | 추가 |
-| `cmf-buds-pro-2` | Nothing | CMF Buds Pro 2 | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/CMF by Nothing Buds Pro 2 | AutoEq FixedBandEQ | 유지 |
+| `cmf-buds-pro-2` | Nothing | CMF Buds Pro 2 | 없음 | Rtings/Bruel & Kjaer 5128 in-ear/CMF by Nothing Buds Pro 2 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `nothing-ear-2024` | Nothing | Ear (2024) | AutoEq | DHRME/in-ear/Nothing ear | AutoEq FixedBandEQ | 유지 |
 | `nothing-ear-a` | Nothing | Ear (a) | AutoEq | DHRME/in-ear/Nothing ear (a) | AutoEq FixedBandEQ | 유지 |
 | `nothing-ear-2` | Nothing | Ear (2) | AutoEq | Super Review/in-ear/Nothing ear (2) | AutoEq FixedBandEQ | 유지 |
@@ -164,12 +164,12 @@
 | `oneplus-buds-4` | OnePlus | Buds 4 | 없음 | dhrme.squig.link · OPB4 ANC Bal (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `oneplus-buds-pro-3` | OnePlus | Buds Pro 3 | 없음 | dhrme.squig.link · OPBuds3Pro ANC (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `oneplus-buds-pro` | OnePlus | Buds Pro | AutoEq | Regan Cipher/in-ear/OnePlus Buds Pro | AutoEq FixedBandEQ | 유지 |
-| `oneplus-buds-pro-2` | OnePlus | Buds Pro 2 | AutoEq | Rtings/HMS II.3 in-ear/OnePlus Buds Pro 2 | AutoEq FixedBandEQ | 유지 |
-| `oneplus-buds-3` | OnePlus | Buds 3 | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/OnePlus Buds 3 | AutoEq FixedBandEQ | 유지 |
-| `oneplus-buds` | OnePlus | Buds | AutoEq | Rtings/HMS II.3 in-ear/OnePlus Buds | AutoEq FixedBandEQ | 유지 |
-| `google-pixel-buds-a-series` | Google | Pixel Buds A-Series | AutoEq | Rtings/HMS II.3 in-ear/Google Pixel Buds A-Series | AutoEq FixedBandEQ | 유지 |
+| `oneplus-buds-pro-2` | OnePlus | Buds Pro 2 | 없음 | Rtings/HMS II.3 in-ear/OnePlus Buds Pro 2 (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `oneplus-buds-3` | OnePlus | Buds 3 | AutoEq | DHRME/in-ear/OnePlus Buds 3 | AutoEq FixedBandEQ | 교체 |
+| `oneplus-buds` | OnePlus | Buds | 없음 | Rtings/HMS II.3 in-ear/OnePlus Buds (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
+| `google-pixel-buds-a-series` | Google | Pixel Buds A-Series | 없음 | Rtings/HMS II.3 in-ear/Google Pixel Buds A-Series (이용 허락 전이라 0 dB로 둠) | - | 허락 대기 |
 | `google-pixel-buds-pro-2` | Google | Pixel Buds Pro 2 | AutoEq | DHRME/in-ear/Google Pixel Buds Pro 2 | AutoEq FixedBandEQ | 유지 |
-| `google-pixel-buds-pro` | Google | Pixel Buds Pro | AutoEq | Rtings/Bruel & Kjaer 5128 in-ear/Google Pixel Buds Pro | AutoEq FixedBandEQ | 유지 |
+| `google-pixel-buds-pro` | Google | Pixel Buds Pro | AutoEq | HypetheSonics/GRAS RA0045 in-ear/Google Pixel Buds Pro | AutoEq FixedBandEQ | 교체 |
 | `technics-eah-a1000` | Technics | EAH-A1000 | 없음 | 이용할 수 있는 공개 측정이 없어 0 dB로 둠 | - | 측정 없음 |
 | `technics-eah-az100` | Technics | EAH-AZ100 | AutoEq | DHRME/in-ear/Technics EAH-AZ100 | AutoEq FixedBandEQ | 추가 |
 | `technics-eah-az80` | Technics | EAH-AZ80 | AutoEq | DHRME/in-ear/Technics EAH-AZ80 | AutoEq FixedBandEQ | 추가 |

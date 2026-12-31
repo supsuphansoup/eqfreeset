@@ -77,9 +77,9 @@ const CONTENT: Record<LangCode, InfoData> = {
       },
       autoeq: {
         heading: 'AutoEq 데이터에 대해',
-        p1: 'EQ FreeSet은 핀란드 엔지니어 Jaakko Pasanen이 만든 오픈소스 프로젝트 AutoEq의 측정 데이터를 사용합니다. 전문 측정 장비로 각 이어폰의 주파수 응답을 실측한 후, Harman Target이라는 기준 곡선에 맞춰 보정값을 계산한 결과입니다.',
+        p1: 'EQ FreeSet은 핀란드 엔지니어 Jaakko Pasanen이 만든 오픈소스 프로젝트 AutoEq의 보정값을 사용합니다. AutoEq는 oratory1990, crinacle 등 여러 측정자가 공개한 주파수 응답을 모아 기준 곡선에 맞는 보정값을 계산합니다. EQ FreeSet이 직접 측정하지는 않습니다.',
         p2: 'Harman Target은 삼성 산하 오디오 연구소 하만에서 수천 명의 청취 선호도를 조사해 도출한 목표 곡선입니다. 완전히 평탄한 것보다 저음이 약간 강조되고 고음이 자연스럽게 내려가는 형태입니다.',
-        p3: '데이터는 MIT 라이선스 하에 공개되어 있습니다. EQ FreeSet은 이를 그대로 가져와서 사용자에게 전달하는 역할만 합니다.',
+        p3: 'AutoEq는 MIT 라이선스로 공개된 프로젝트이며, 원본 측정의 권리는 각 측정자에게 있습니다. EQ FreeSet은 AutoEq의 값을 ±10dB로 제한해 A/B 테스트의 출발점으로 씁니다. 측정자 목록은 라이선스 페이지에 있습니다.',
         linkText: 'AutoEq GitHub 저장소 →',
       },
       apply: {
@@ -96,7 +96,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: '자주 묻는 것들',
         q1: '무료로 쓸 수 있나요?', a1: '네, 기기 선택부터 테스트, 결과 확인, JSON 다운로드까지 전부 무료입니다. 회원가입도 없습니다.',
-        q2: '어떤 기기를 지원하나요?', a2: 'AutoEq 데이터베이스 기반으로 Sony, Sennheiser, Apple AirPods, Samsung Galaxy Buds 등 수백 종이 있습니다. 기기 선택 화면에서 검색해서 확인해보세요.',
+        q2: '어떤 기기를 지원하나요?', a2: 'AutoEq 데이터베이스 기반으로 Sony, Sennheiser, Apple AirPods, Samsung Galaxy Buds 등 180여 종이 있습니다. 이 중 약 100종은 측정 기반 보정값이 있고, 나머지는 0 dB에서 시작하며 화면에 표시됩니다. 기기 선택 화면에서 검색해서 확인해보세요.',
         q3: 'EQ를 적용하면 음질이 나빠지나요?', a3: '±6dB 정도의 조절은 음질 저하 없이 적용됩니다. 다만 10dB 이상 올리는 건 드라이버에 부담이 가거나 왜곡이 생길 수 있어 권장하지 않습니다. EQ FreeSet 결과는 ±10dB 이내로 제한됩니다.',
         q4: '내 이어폰이 목록에 없어요', a4: '개발자와 소통 페이지로 요청 주시면 AutoEq에 측정값이 있는 기기는 추가해 드리겠습니다.',
         q5: '테스트 결과가 마음에 안 들면?', a5: '언제든 다시 할 수 있습니다. 귀가 피로할 때나 볼륨이 너무 낮거나 높을 때 결과가 달라지기도 합니다. 조용한 환경에서 적당한 볼륨으로 하는 게 가장 일관된 결과를 줍니다.',
@@ -138,9 +138,9 @@ const CONTENT: Record<LangCode, InfoData> = {
       },
       autoeq: {
         heading: 'About AutoEq Data',
-        p1: 'EQ FreeSet uses measurement data from AutoEq, an open-source project by Finnish engineer Jaakko Pasanen. It measures the frequency response of each earphone with professional equipment, then calculates correction values to match the Harman Target reference curve.',
+        p1: 'EQ FreeSet uses correction values from AutoEq, an open-source project by Finnish engineer Jaakko Pasanen. AutoEq collects frequency responses published by several measurers, such as oratory1990 and crinacle, and calculates corrections toward a reference curve. EQ FreeSet does not take measurements itself.',
         p2: 'The Harman Target is a target curve derived by Samsung\'s Harman audio research lab from listener preference studies with thousands of participants. It features slightly emphasized bass and a natural roll-off in the highs compared to a fully flat response.',
-        p3: 'The data is released under the MIT License. EQ FreeSet simply takes this data and presents it to users.',
+        p3: 'AutoEq is released under the MIT License, and the original measurements belong to their respective measurers. EQ FreeSet limits the AutoEq values to ±10 dB and uses them as the starting point of the A/B test. The measurers are listed on the license page.',
         linkText: 'AutoEq GitHub Repository →',
       },
       apply: {
@@ -157,7 +157,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: 'Frequently Asked Questions',
         q1: 'Is it free to use?', a1: 'Yes, everything — from device selection to testing, viewing results, and downloading JSON — is completely free. No account required.',
-        q2: 'Which devices are supported?', a2: 'Based on the AutoEq database, there are hundreds of devices including Sony, Sennheiser, Apple AirPods, and Samsung Galaxy Buds. Search the device selection screen to check.',
+        q2: 'Which devices are supported?', a2: 'Based on the AutoEq database, there are about 180 devices including Sony, Sennheiser, Apple AirPods, and Samsung Galaxy Buds. About 100 of them have measurement-based corrections; the rest start from 0 dB and are marked as such. Search the device selection screen to check.',
         q3: 'Does applying EQ reduce audio quality?', a3: 'Adjustments of around ±6dB can be applied without audible quality loss. However, boosting by more than 10dB can strain the driver or introduce distortion, so it\'s not recommended. EQ FreeSet results are capped at ±10dB.',
         q4: 'My earphones aren\'t in the list', a4: 'Send a request through the Contact page. If your device has measurement data in AutoEq, I\'ll add it.',
         q5: 'What if I\'m not satisfied with the results?', a5: 'You can redo the test anytime. Results can vary if you\'re tired or the volume is too low or high. A quiet environment with a comfortable volume gives the most consistent results.',
@@ -199,9 +199,9 @@ const CONTENT: Record<LangCode, InfoData> = {
       },
       autoeq: {
         heading: '关于AutoEq数据',
-        p1: 'EQ FreeSet使用芬兰工程师Jaakko Pasanen创建的开源项目AutoEq的测量数据。通过专业测量设备实测各耳机的频率响应，然后根据Harman Target基准曲线计算校正值。',
+        p1: 'EQ FreeSet使用芬兰工程师Jaakko Pasanen创建的开源项目AutoEq的校正值。AutoEq汇集oratory1990、crinacle等多位测量者公开的频率响应，并按基准曲线计算校正值。EQ FreeSet自身不进行测量。',
         p2: 'Harman Target是三星旗下音频研究机构哈曼通过对数千名听众的偏好调查得出的目标曲线。相比完全平坦，低频略有强调，高频自然衰减。',
-        p3: '数据在MIT许可证下开放。EQ FreeSet只是获取这些数据并呈现给用户。',
+        p3: 'AutoEq项目以MIT许可证发布，原始测量的权利归各测量者所有。EQ FreeSet将AutoEq的数值限制在±10dB以内，作为A/B测试的起点。测量者名单见许可证页面。',
         linkText: 'AutoEq GitHub 仓库 →',
       },
       apply: {
@@ -218,7 +218,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: '常见问题',
         q1: '可以免费使用吗？', a1: '是的，从设备选择到测试、查看结果、下载JSON，全部免费，无需注册账号。',
-        q2: '支持哪些设备？', a2: '基于AutoEq数据库，包含Sony、Sennheiser、Apple AirPods、Samsung Galaxy Buds等数百种设备。在设备选择界面搜索确认。',
+        q2: '支持哪些设备？', a2: '基于AutoEq数据库，包含Sony、Sennheiser、Apple AirPods、Samsung Galaxy Buds等180余种设备。其中约100种具有基于测量的校正值，其余从0 dB开始，并会在界面上标明。在设备选择界面搜索确认。',
         q3: '应用EQ会降低音质吗？', a3: '±6dB左右的调整不会造成音质损失。但提升超过10dB可能会给驱动单元带来负担或产生失真，不建议这样做。EQ FreeSet的结果限制在±10dB以内。',
         q4: '我的耳机不在列表中', a4: '请通过联系页面发送请求。如果您的设备在AutoEq中有测量数据，我会将其添加。',
         q5: '对测试结果不满意怎么办？', a5: '随时可以重新测试。在疲劳或音量过低/过高时结果可能有所不同。在安静环境中以适当音量进行测试能获得最稳定的结果。',
@@ -260,9 +260,9 @@ const CONTENT: Record<LangCode, InfoData> = {
       },
       autoeq: {
         heading: 'AutoEqデータについて',
-        p1: 'EQ FreeSetはフィンランドのエンジニア Jaakko Pasanen が作成したオープンソースプロジェクト AutoEq の測定データを使用しています。専門の測定機器で各イヤホンの周波数特性を実測し、Harman Target という基準曲線に合わせて補正値を計算した結果です。',
+        p1: 'EQ FreeSetはフィンランドのエンジニア Jaakko Pasanen が作成したオープンソースプロジェクト AutoEq の補正値を使用しています。AutoEq は oratory1990 や crinacle など複数の測定者が公開した周波数特性を集め、基準曲線に合わせた補正値を計算します。EQ FreeSet自身は測定を行っていません。',
         p2: 'Harman Target は、Samsung傘下のオーディオ研究機関 Harman が数千人の聴取好みを調査して導き出した目標曲線です。完全にフラットなものより低音がやや強調され、高音が自然に下がる形をしています。',
-        p3: 'データはMITライセンスの下で公開されています。EQ FreeSetはこれをそのまま取得し、ユーザーに提供する役割のみを担います。',
+        p3: 'AutoEqはMITライセンスで公開されたプロジェクトで、元の測定の権利は各測定者にあります。EQ FreeSetはAutoEqの値を±10dBに制限し、A/Bテストの出発点として使います。測定者の一覧はライセンスページにあります。',
         linkText: 'AutoEq GitHubリポジトリ →',
       },
       apply: {
@@ -279,7 +279,7 @@ const CONTENT: Record<LangCode, InfoData> = {
       faq: {
         heading: 'よくある質問',
         q1: '無料で使えますか？', a1: 'はい、デバイス選択からテスト、結果確認、JSONダウンロードまですべて無料です。会員登録も不要です。',
-        q2: 'どのデバイスに対応していますか？', a2: 'AutoEqデータベースに基づき、Sony、Sennheiser、Apple AirPods、Samsung Galaxy Budsなど数百種類があります。デバイス選択画面で検索して確認してください。',
+        q2: 'どのデバイスに対応していますか？', a2: 'AutoEqデータベースに基づき、Sony、Sennheiser、Apple AirPods、Samsung Galaxy Budsなど約180機種があります。そのうち約100機種には測定に基づく補正値があり、残りは0 dBから始まり、画面に表示されます。デバイス選択画面で検索して確認してください。',
         q3: 'EQを適用すると音質が下がりますか？', a3: '±6dB程度の調整は音質低下なく適用できます。ただし10dB以上のブーストはドライバーに負担がかかったり歪みが生じる可能性があるため推奨しません。EQ FreeSetの結果は±10dB以内に制限されています。',
         q4: '自分のイヤホンがリストにない', a4: 'お問い合わせページからリクエストをいただければ、AutoEqに測定値があるデバイスは追加します。',
         q5: 'テスト結果が気に入らない場合は？', a5: 'いつでも再テストできます。疲れているときや音量が低すぎたり高すぎたりすると結果が変わることもあります。静かな環境で適切な音量で行うと最も安定した結果が得られます。',

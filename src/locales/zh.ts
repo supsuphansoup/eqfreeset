@@ -46,7 +46,7 @@ const zh: Locale = {
     footerTerms: '服务条款',
     footerPrivacy: '隐私政策',
     footerLicense: 'AutoEq 许可证',
-    footerSuno: 'These demo sounds were created with Suno AI.',
+    footerSuno: '示例音源由Suno AI生成。',
     footerCopyright: '© 2026 EQ FreeSet. All rights reserved.',
   },
   device: {
@@ -153,7 +153,7 @@ const zh: Locale = {
     earlyStop: '提前完成',
     retest: '重新测试',
     retestDesc: '对结果不满意？可以重新测试',
-    shareText: ' 的 EQ 已优化！\n在 EQ FreeSet 免费找到您的专属 EQ 👉 https://eqfreeset.pages.dev',
+    shareText: ' 的 EQ 已优化！\n在 EQ FreeSet 免费找到您的专属 EQ 👉 {url}',
     shareTitle: '我的 EQ 设置结果',
     shareCopied: '分享链接已复制到剪贴板。',
     insightFlat: '你的选择接近设备基础校正。以下数值也包含设备校正。',

@@ -46,7 +46,7 @@ const ja: Locale = {
     footerTerms: '利用規約',
     footerPrivacy: 'プライバシーポリシー',
     footerLicense: 'AutoEqライセンス',
-    footerSuno: 'These demo sounds were created with Suno AI.',
+    footerSuno: 'サンプル音源はSuno AIで作成しました。',
     footerCopyright: '© 2026 EQ FreeSet. All rights reserved.',
   },
   device: {
@@ -153,7 +153,7 @@ const ja: Locale = {
     earlyStop: '早期完了',
     retest: '再テスト',
     retestDesc: '設定が気に入らない場合は再テストしてください',
-    shareText: 'のEQを最適化しました！\nEQ FreeSetで自分だけのEQを無料で見つけよう 👉 https://eqfreeset.pages.dev',
+    shareText: 'のEQを最適化しました！\nEQ FreeSetで自分だけのEQを無料で見つけよう 👉 {url}',
     shareTitle: '私のEQ設定結果',
     shareCopied: '共有リンクがクリップボードにコピーされました。',
     insightFlat: 'デバイスの基本補正に近い設定を選びました。下の数値にはデバイスの補正も含まれています。',

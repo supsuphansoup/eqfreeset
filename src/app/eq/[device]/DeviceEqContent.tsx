@@ -1,7 +1,9 @@
 'use client'
 
 import Link from '@/components/locale-link'
+import { DeviceQuickEq } from '@/components/device-quick-eq'
 import { GuideArticleView } from '@/components/guide-article'
+import { findDeviceById } from '@/lib/device-db'
 import { useLanguage } from '@/lib/language-context'
 import type { GuideContent } from '@/lib/guides'
 import { DEVICE_PAGE_COPY, FEATURED_DEVICES, getDeviceDisplayName } from '@/lib/device-guides'
@@ -9,11 +11,12 @@ import { DEVICE_PAGE_COPY, FEATURED_DEVICES, getDeviceDisplayName } from '@/lib/
 export default function DeviceEqContent({ deviceId, content }: { deviceId: string; content: GuideContent }) {
   const { lang } = useLanguage()
   const c = DEVICE_PAGE_COPY[lang] ?? DEVICE_PAGE_COPY.ko
+  const device = findDeviceById(deviceId)
   const others = FEATURED_DEVICES.filter((d) => d.id !== deviceId)
 
   return (
     // 관련 가이드는 목록 맨 앞(기기별 EQ 적용 방법 등)부터 보이도록 마지막 가이드 slug를 기준으로 전달
-    <GuideArticleView slug="eq-apps" content={content}>
+    <GuideArticleView slug="eq-apps" content={content} deviceId={deviceId} lead={device && <DeviceQuickEq device={device} />}>
       <section className="pt-12">
         <h2 className="text-base font-semibold mb-4 text-foreground">{c.moreDevices}</h2>
         <div className="flex flex-wrap gap-2">

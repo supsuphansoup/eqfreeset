@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { withLanguages } from '@/lib/locale-routes'
 import TestContent from './TestContent'
+import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'EQ A/B 테스트 — 내 귀에 맞는 소리 찾기',
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'EQ A/B 테스트 — 내 귀에 맞는 소리 찾기',
     description: '100가지 이상의 이어폰·헤드폰을 지원하는 A/B 블라인드 테스트로 맞춤 이퀄라이저 설정을 찾아보세요.',
-    url: 'https://eqfreeset.pages.dev/test/',
+    url: `${SITE_URL}/test/`,
     locale: 'ko_KR',
     type: 'website',
   },

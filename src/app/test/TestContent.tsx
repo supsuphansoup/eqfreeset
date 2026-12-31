@@ -9,6 +9,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 import { useTestStore, useAudioStore, MAX_TEST_ROUNDS } from '@/lib/audio-store'
 import { searchDevices, findDeviceByName, findDeviceById } from '@/lib/device-db'
+import { track } from '@/lib/analytics'
 import { useLanguage } from '@/lib/language-context'
 import Link from '@/components/locale-link'
 import { experienceCopy } from '@/lib/experience-copy'
@@ -21,6 +22,9 @@ const GENRE_URL: Record<string, string> = {
   ballad:'/samples/ballad-test.mp3', indie:'/samples/indie-test.mp3', jpop:'/samples/jpop-test.mp3',
   rock:'/samples/rock-test.mp3',
 }
+
+// 결과 화면에서 되돌아와도 완료를 한 번만 센다
+let trackedResultId: string | undefined
 
 export default function TestContent() {
   const router = useRouter()
@@ -45,7 +49,7 @@ export default function TestContent() {
     currentAxis, manualMode, testResult, roundBudget, responses,
     setCurrentStep, setSelectedDevice, setSelectedAudioType,
     setSelectedSegment, setSegments, setManualMode,
-    processResponse, resetTestProgress, getCurrentSegment, confirmResult, extendTest, undoLastResponse,
+    processResponse, resetTest, resetTestProgress, getCurrentSegment, confirmResult, extendTest, undoLastResponse,
   } = useTestStore()
 
   const {
@@ -65,7 +69,26 @@ export default function TestContent() {
   const cancelAudioTask = useCallback(() => { audioTaskRef.current++; cleanup() }, [cleanup])
   useEffect(() => cancelAudioTask, [cancelAudioTask])
   useEffect(() => {
-    if (currentStep === 'result') {
+    // 기기 페이지의 버튼으로 들어오면 그 기기를 고른 상태에서 시작한다
+    const url = new URL(window.location.href)
+    const id = url.searchParams.get('device')
+    if (!id) return
+    // 뒤로 가거나 새로고침할 때 진행 중인 테스트를 되돌리지 않도록 주소에서 지운다
+    url.searchParams.delete('device')
+    window.history.replaceState(window.history.state, '', url)
+    const device = findDeviceById(id)
+    if (!device) return
+    resetTest()
+    setSelectedDevice(device)
+    setCurrentStep('audio')
+  }, [resetTest, setSelectedDevice, setCurrentStep])
+  useEffect(() => {
+    // 위 effect가 방금 초기화했을 수 있으므로 저장소의 현재 단계를 다시 본다
+    if (currentStep === 'result' && useTestStore.getState().currentStep === 'result') {
+      if (testResult?.id && testResult.id !== trackedResultId) {
+        trackedResultId = testResult.id
+        track('test_complete', { device_id: testResult.deviceId })
+      }
       if (testResult?.id) {
         router.push(`/result?id=${testResult.id}`)
       } else {
@@ -125,6 +148,11 @@ export default function TestContent() {
     setSelectedAudioType(type); setCurrentStep('segment')
   }
 
+  const beginTest = (audio: 'sample' | 'upload') => {
+    resetTestProgress(); setCurrentStep('test')
+    track('test_start', { device_id: selectedDevice?.id ?? 'unknown', audio })
+  }
+
   // 장르 선택 → 로드 + 4축 동시 분석
   const handleGenreSelect = async (genreId: string) => {
     const task = ++audioTaskRef.current
@@ -139,8 +167,7 @@ export default function TestContent() {
       setSegments(segs)
       setManualMode(false)
       setAnalysisReady(true)
-      resetTestProgress()
-      setCurrentStep('test')
+      beginTest('sample')
     } finally { if (task === audioTaskRef.current) setIsAnalyzing(false) }
   }
 
@@ -184,12 +211,12 @@ export default function TestContent() {
   }
 
   const handleConfirmAuto = () => {
-    setManualMode(false); resetTestProgress(); setCurrentStep('test')
+    setManualMode(false); beginTest('upload')
   }
   const handleConfirmManual = () => {
     setManualMode(true)
     setSelectedSegment({ start: manualStart, duration: manualDuration })
-    resetTestProgress(); setCurrentStep('test')
+    beginTest('upload')
   }
 
   const formatTime = (sec: number) =>
@@ -353,6 +380,7 @@ export default function TestContent() {
         <div className="mb-6">
           <h1 className="text-xl font-bold mb-1.5">{t.genre.title}</h1>
           <p className="text-sm text-muted-foreground">{t.genre.desc}</p>
+          <p className="mt-1 text-xs text-muted-foreground">{t.home.footerSuno}</p>
         </div>
         {error && <Alert className="mb-4"><AlertDescription>{audioError}</AlertDescription></Alert>}
         {isLoading || isAnalyzing ? (
